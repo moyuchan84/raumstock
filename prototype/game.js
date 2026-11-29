@@ -644,7 +644,16 @@
   window.RAUM_TOAST = (m) => toast(m);
 
   // ---------- 스플래시 ----------
-  function showSplash() { const el = $("#splash"); el.hidden = false; requestAnimationFrame(() => el.classList.add("on")); }
+  function showSplash() {
+    const el = $("#splash");
+    // 하던 스토리가 있으면 맨 위에 '이어서 하기'를 보여 줘요.
+    const cur = chapter(), res = $("#sp-resume");
+    res.hidden = !(cur && (S.ch || S.step));
+    if (!res.hidden) res.querySelector("small").textContent = `스토리 ${cur.no}장 · ${cur.title}`;
+    $("#sp-first").textContent = res.hidden ? "처음이라면 여기서 시작하세요" : "새로 시작하기";
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add("on"));
+  }
   function splashGo(mode) {
     sessionStorage.setItem("raum-splash", "1");
     const el = $("#splash");

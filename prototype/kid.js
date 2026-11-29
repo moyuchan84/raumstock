@@ -95,12 +95,12 @@
       const a0 = (k * st - 90) * Math.PI / 180, a1 = ((k + 1) * st - 90) * Math.PI / 180, am = (a0 + a1) / 2;
       const p = (a, r) => `${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}`;
       w += `<g class="w ${k === 1 && n === 8 ? "pick" : ""}" style="--dx:${(Math.cos(am) * 12).toFixed(1)}px;--dy:${(Math.sin(am) * 12).toFixed(1)}px">
-        <path d="M100 100 L${p(a0, 80)} A80 80 0 0 1 ${p(a1, 80)} Z" fill="#ffcf5c" stroke="#16223d" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="${(100 + Math.cos(am) * 52).toFixed(1)}" cy="${(100 + Math.sin(am) * 52).toFixed(1)}" r="${n > 8 ? 5 : 8}" fill="#e5383b" stroke="#16223d" stroke-width="2"/></g>`;
+        <path d="M100 100 L${p(a0, 80)} A80 80 0 0 1 ${p(a1, 80)} Z" fill="#e6c371" stroke="#1b2438" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="${(100 + Math.cos(am) * 52).toFixed(1)}" cy="${(100 + Math.sin(am) * 52).toFixed(1)}" r="${n > 8 ? 5 : 8}" fill="#c8434a" stroke="#1b2438" stroke-width="2"/></g>`;
     }
     return `<svg class="pizza" viewBox="0 0 200 200" aria-hidden="true">${w}</svg>`;
   }
-  const chart = (up) => `<svg class="chart" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><polyline stroke="${up ? "#e5383b" : "#2f6fe4"}" points="${up ? "6,88 40,74 70,80 100,56 130,60 160,30 194,12" : "6,12 40,26 70,20 100,46 130,40 160,70 194,88"}"/></svg>`;
+  const chart = (up) => `<svg class="chart" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><polyline stroke="${up ? "#c8434a" : "#3563b8"}" points="${up ? "6,88 40,74 70,80 100,56 130,60 160,30 194,12" : "6,12 40,26 70,20 100,46 130,40 160,70 194,88"}"/></svg>`;
   const phone = (cls = "") => `<div class="phone ${cls}"><div class="t">관심종목</div>
     <div class="r"><span>🍎 애플</span><b class="up">▲ 2.1%</b></div><div class="r"><span>🚢 카니발</span><b class="down">▼ 3.4%</b></div>
     <div class="r"><span>📦 아마존</span><b class="up">▲ 0.8%</b></div><div class="r"><span>✈️ 항공</span><b class="down">▼ 1.2%</b></div>
@@ -134,11 +134,11 @@
   const pts = (ys, h) => ys.map((_, i) => xy(ys, i, h).join(",")).join(" ");
   const realLine = (dip) => () => {
     const ys = seg("SPY", START, END), lo = ys.indexOf(Math.min(...ys)), [dx, dy] = xy(ys, lo);
-    return `<div class="rline"><svg viewBox="0 -8 200 124" aria-hidden="true"><polyline points="${pts(ys)}" stroke="#e5383b"/>${dip ? `<circle class="dip" cx="${dx}" cy="${dy}" r="11"/>` : ""}</svg><div class="ax"><span>← 1월 (옛날)</span><span>12월 (오늘) →</span></div></div><div class="s-sign">2020년 · 미국 큰 회사 500곳 모음</div>`;
+    return `<div class="rline"><svg viewBox="0 -8 200 124" aria-hidden="true"><polyline points="${pts(ys)}" stroke="#c8434a"/>${dip ? `<circle class="dip" cx="${dx}" cy="${dy}" r="11"/>` : ""}</svg><div class="ax"><span>← 1월 (옛날)</span><span>12월 (오늘) →</span></div></div><div class="s-sign">2020년 · 미국 큰 회사 500곳 모음</div>`;
   };
   const periods = () => {
     const a = near("2020-03-09"), b = near("2020-03-16");
-    const card = (ys, t, r) => `<div class="mini"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts(ys)}" stroke="${r >= 1 ? "#e5383b" : "#2f6fe4"}"/></svg><b class="${r >= 1 ? "up" : "down"}">${r >= 1 ? "▲" : "▼"} ${moved(r)}</b><span>${t}</span></div>`;
+    const card = (ys, t, r) => `<div class="mini"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts(ys)}" stroke="${r >= 1 ? "#c8434a" : "#3563b8"}"/></svg><b class="${r >= 1 ? "up" : "down"}">${r >= 1 ? "▲" : "▼"} ${moved(r)}</b><span>${t}</span></div>`;
     return `<div class="minis">${card(seg("SPY", a, b, b - a), "3월의 한 주", ratio("SPY", a, b))}${card(seg("SPY", START, END), "2020년 1년", ratio("SPY", START, END))}</div><div class="s-sign">같은 주식, 다른 기간</div>`;
   };
   // 촛불 막대 (예시 모양): [시작, 끝, 가장 낮은, 가장 높은]
@@ -146,10 +146,10 @@
   const candles = (vol) => () => {
     const Y = (v) => (80 - (v - 44) * 1.9).toFixed(1);
     const g = CAN.map(([o, c, l, h], i) => {
-      const x = 14 + i * 24, col = c >= o ? "#e5383b" : "#2f6fe4";
-      return `<g style="--d:${0.2 + i * 0.25}s"><line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="2.5"/><rect x="${x - 7}" y="${Y(Math.max(o, c))}" width="14" height="${(Math.abs(o - c) * 1.9).toFixed(1)}" fill="${col}" stroke="#16223d" stroke-width="1.5" rx="2"/>${vol ? `<rect x="${x - 7}" y="${118 - VOL[i] * 3.2}" width="14" height="${VOL[i] * 3.2}" fill="${col}" opacity=".5"/>` : ""}</g>`;
+      const x = 14 + i * 24, col = c >= o ? "#c8434a" : "#3563b8";
+      return `<g style="--d:${0.2 + i * 0.25}s"><line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="2.5"/><rect x="${x - 7}" y="${Y(Math.max(o, c))}" width="14" height="${(Math.abs(o - c) * 1.9).toFixed(1)}" fill="${col}" stroke="#1b2438" stroke-width="1.5" rx="2"/>${vol ? `<rect x="${x - 7}" y="${118 - VOL[i] * 3.2}" width="14" height="${VOL[i] * 3.2}" fill="${col}" opacity=".5"/>` : ""}</g>`;
     }).join("");
-    return `<svg class="candles" viewBox="0 0 200 ${vol ? 120 : 86}" aria-hidden="true">${g}${vol ? `<line x1="0" x2="200" y1="88" y2="88" stroke="#c8d3e6" stroke-dasharray="3 3"/>` : ""}</svg><div class="s-sign">${vol ? "아래 작은 막대 = 거래량" : "빨강 = 오른 날 · 파랑 = 내린 날"}</div>`;
+    return `<svg class="candles" viewBox="0 0 200 ${vol ? 120 : 86}" aria-hidden="true">${g}${vol ? `<line x1="0" x2="200" y1="88" y2="88" stroke="#ddd5c4" stroke-dasharray="3 3"/>` : ""}</svg><div class="s-sign">${vol ? "아래 작은 막대 = 거래량" : "빨강 = 오른 날 · 파랑 = 내린 날"}</div>`;
   };
   const saw = (l, r, t) => () => `<div class="saw" style="--t:${t}deg"><div class="bar"><span>${l}</span><span>${r}</span></div><div class="piv"></div></div>`;
   // 호가창: 위 파랑 = 팔래요, 아래 빨강 = 살래요 (deal이면 1,000원에서 만나 체결)
@@ -427,11 +427,11 @@
     const inTrip = S.phase === "trip" || S.phase === "end";
     const [m] = mood();
     $("#top").innerHTML = `
-      <a class="iconbtn" href="index.html" aria-label="라움스톡 처음 화면">🏠</a>
-      ${inTrip ? `<span class="chip cal" id="cal">📅 ${dateKo().replace("2020년 ", "")}</span><span class="chip" title="시장 기분">${m}</span>` : `<span class="chip">${mode() === "full" ? "🧑 어른 버전" : "🧒 꼬마 탐험가"}</span>`}
+      <a class="iconbtn" href="index.html" aria-label="라움스톡 처음 화면"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg></a>
+      ${inTrip ? `<span class="chip cal" id="cal">📅 ${dateKo().replace("2020년 ", "")}</span><span class="chip" title="시장 기분">${m}</span>` : `<span class="chip">${view === "lab" && mode() === "full" ? "어른 버전" : "꼬마 탐험가"}</span>`}
       <span class="sp"></span>
       ${inTrip ? `<span class="chip">🪙 ${c1(total())}</span>` : ""}
-      ${SP.supported ? `<button class="iconbtn ${SP.on ? "" : "off"}" data-act="sound" aria-label="소리 ${SP.on ? "끄기" : "켜기"}">${SP.on ? "🔊" : "🔇"}</button>` : ""}`;
+      ${SP.supported ? `<button class="iconbtn ${SP.on ? "" : "off"}" data-act="sound" aria-label="소리 ${SP.on ? "끄기" : "켜기"}">${SP.on ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'}</button>` : ""}`;
   }
 
   function spark(sym) {
@@ -439,7 +439,7 @@
     for (let i = 0; i <= n; i++) ys.push(px(sym, Math.round(a + (b - a) * i / n)));
     const lo = Math.min(...ys, px(sym, START)), hi = Math.max(...ys, px(sym, START)), r = hi - lo || 1;
     const base = px(sym, START), up = ys.at(-1) >= base, by = (24 - (base - lo) / r * 22).toFixed(1), sx = ((START - a) / (b - a) * 100).toFixed(1);
-    return `<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${by}" y2="${by}" stroke="#c8d3e6" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx}" y1="0" y2="26" stroke="#ffc83d" stroke-width="1.5"/><polyline fill="none" stroke="${up ? "#e5383b" : "#2f6fe4"}" stroke-width="2.5" stroke-linejoin="round" points="${ys.map((y, i) => `${(i / n * 100).toFixed(1)},${(24 - (y - lo) / r * 22).toFixed(1)}`).join(" ")}"/></svg>`;
+    return `<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${by}" y2="${by}" stroke="#ddd5c4" stroke-dasharray="3 3"/><line x1="${sx}" x2="${sx}" y1="0" y2="26" stroke="#d9ac4a" stroke-width="1.5"/><polyline fill="none" stroke="${up ? "#c8434a" : "#3563b8"}" stroke-width="2.5" stroke-linejoin="round" points="${ys.map((y, i) => `${(i / n * 100).toFixed(1)},${(24 - (y - lo) / r * 22).toFixed(1)}`).join(" ")}"/></svg>`;
   }
 
   let canTrade = false;
@@ -488,11 +488,22 @@
     i = unseen(SCHOOL, GUIDES.length);
     return i >= 0 ? guideStep(i) : null;
   }
-  const nextButton = (n) => `<button class="big main next" ${n.attrs}><span>${n.e}</span><div><em>${n.kicker}</em>${n.title}<small>${n.sub}</small></div></button>`;
+  const nextButton = (n) => `<button class="big main next" ${n.attrs}>${badge("play")}<div><em>${n.kicker}</em>${n.title}<small>${n.sub}</small></div></button>`;
 
   // ---------- 접어 둔 목록 ----------
   const openFolds = new Set();
-  const fold = (id, e, title, sub, inner) => `<details class="fold" id="fold-${id}" data-fold="${id}" ${openFolds.has(id) ? "open" : ""}><summary><span>${e}</span><div>${title}<small>${sub}</small></div></summary><div class="inside">${inner}</div></details>`;
+  const ICONS = {
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+    trip: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    school: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/>',
+    lab: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 12.5l2-2.5 2 1.5 2-3"/>',
+    secret: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>',
+    vs: '<circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.5-3.5 2.7-5 5.5-5s5 1.5 5.5 5M15 14.5c3 0 5 1.5 5.5 4.5"/>',
+    book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+    again: '<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4h4"/>',
+  };
+  const badge = (n) => `<span class="badge">${ICONS[n] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>` : n}</span>`;
+  const fold = (id, e, title, sub, inner) => `<details class="fold" id="fold-${id}" data-fold="${id}" ${openFolds.has(id) ? "open" : ""}><summary>${badge(e)}<div>${title}<small>${sub}</small></div></summary><div class="inside">${inner}</div></details>`;
   document.addEventListener("toggle", (e) => { const id = e.target.dataset?.fold; if (id) openFolds[e.target.open ? "add" : "delete"](id); }, true);
 
   const tile = (g, i) => `<button class="tile ${L[g.id] ? "done" : ""}" data-act="guide" data-i="${i}"><span>${g.e}</span><b>${i + 1}편${L[g.id] === "quiz" ? " · 퀴즈 ⭐" : ""}</b>${g.title}${L[g.id] ? "<i>✅</i>" : ""}</button>`;
@@ -506,22 +517,23 @@
     const m = mode(), grown = m === "full", n = nextStep(), going = tripGoing(), started = S.stop > 0 || S.step > 1;
     const stars = GUIDES.filter((g) => L[g.id] === "quiz").length;
     $("#main").innerHTML = `
-      <div class="hero">${ART.owl("happy")}<h1>꼬마 탐험가</h1><p>${grown ? "아는 것이 없어도 괜찮아요<br>처음부터 차근차근 살펴봐요" : "부엉이 라우와 타임머신 타고<br>진짜 주식 여행을 떠나요"}</p></div>
-      <div class="modes" role="group" aria-label="설명 버전 고르기">
-        <button data-act="mode" data-m="easy" class="${grown ? "" : "on"}" aria-pressed="${!grown}">🧒 아이 버전</button>
-        <button data-act="mode" data-m="full" class="${grown ? "on" : ""}" aria-pressed="${grown}">🧑 어른 버전</button>
-      </div>
-      <p class="modehint">${grown ? "겪어 보기를 용어 풀이 · 숫자 · 흔한 오해까지 담아 보여 줘요." : "겪어 보기를 짧은 말과 손으로 해 보기로 보여 줘요."} 영상 · 여행 · 사전은 두 버전이 같아요.</p>
+      <div class="hero">${ART.owl("happy")}<p class="eyebrow">RAUMSTOCK JUNIOR</p><h1>꼬마 탐험가</h1><p>부엉이 라우와 타임머신 타고<br>진짜 주식 여행을 떠나요</p></div>
       <div class="menu">${n ? nextButton(n) : `<div class="card"><h2>🌳 모두 한 번씩 해 봤어요</h2><p>아래에서 다시 보고 싶은 것을 골라요.</p></div>`}</div>
-      <p class="modehint">순서대로 하지 않아도 돼요. 아래에서 골라도 돼요.</p>
-      ${fold("basic", "📺", "처음 3편", count(0, BASIC), tiles(0, BASIC))}
-      ${fold("trip", "🚀", "2020년 여행", going ? `${STOPS[S.stop].title}까지 왔어요` : L.trip || tripEnded() ? "다녀왔어요 ✅" : "동전 10개 · 가게 5곳",
-        `<div class="menu"><button class="big go" data-act="trip"><span>🚀</span><div>${going ? "여행 이어 하기" : tripEnded() ? "여행 결과 다시 보기" : "2020년 여행 떠나기"}</div></button>${started ? `<button class="big" data-act="restart"><span>🔄</span><div>여행 처음부터<small>동전 10개로 다시 시작</small></div></button>` : ""}</div>`)}
-      ${fold("school", "🏫", "라우의 투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">이익 · 재무제표 · 차트 · 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
-      ${fold("labs", "🔍", `겪어 보기 · ${grown ? "🧑 어른" : "🧒 아이"}`, "진짜 기록으로 한 걸음씩", LAB.buttons(m))}
-      ${fold("secret", "🔐", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
-      <div class="menu"><button class="big" data-act="vsopen"><span>🤝</span><div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
-      <button class="big" data-act="words"><span>📖</span><div>투자 말 사전<small>${WORDS.length}개 낱말 · 누르면 라우가 읽어 줘요</small></div></button></div>
+      <p class="modehint">${n ? "이것만 눌러도 차례대로 가요. " : ""}다른 건 아래에서 골라요.</p>
+      ${fold("basic", "play", "처음 3편", count(0, BASIC), tiles(0, BASIC))}
+      ${fold("trip", "trip", "2020년 여행", going ? `${STOPS[S.stop].title}까지 왔어요` : L.trip || tripEnded() ? "다녀왔어요 ✅" : "동전 10개 · 가게 5곳",
+        `<div class="menu"><button class="big go" data-act="trip">${badge("trip")}<div>${going ? "여행 이어 하기" : tripEnded() ? "여행 결과 다시 보기" : "2020년 여행 떠나기"}</div></button>${started ? `<button class="big" data-act="restart">${badge("again")}<div>여행 처음부터<small>동전 10개로 다시 시작</small></div></button>` : ""}</div>`)}
+      ${fold("school", "school", "라우의 투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">이익 · 재무제표 · 차트 · 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
+      ${fold("labs", "lab", `겪어 보기 · ${grown ? "어른용" : "아이용"}`, "진짜 기록으로 한 걸음씩", `
+        <div class="modes" role="group" aria-label="누가 볼까요?">
+          <button data-act="mode" data-m="easy" class="${grown ? "" : "on"}" aria-pressed="${!grown}">아이가 볼래요</button>
+          <button data-act="mode" data-m="full" class="${grown ? "on" : ""}" aria-pressed="${grown}">어른이 볼래요</button>
+        </div>
+        <p class="modehint">${grown ? "용어 풀이 · 숫자 · 흔한 오해까지 담아 처음부터 설명해요." : "짧은 말로, 손으로 직접 해 보며 알아봐요."}</p>
+        ${LAB.buttons(m)}`)}
+      ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
+      <div class="menu"><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
+      <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말 · 누르면 라우가 읽어 줘요</small></div></button></div>
       <p class="note">${SP.supported ? "🔊 소리를 켜면 라우가 읽어 줘요." : "이 브라우저는 소리 읽기를 지원하지 않아요. 엄마·아빠가 읽어 주세요."}<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
   }
 

@@ -7,27 +7,75 @@ window.RAUM_ART = (() => {
   const svg = (vb, body, cls = "") => `<svg viewBox="${vb}" class="art ${cls}" aria-hidden="true">${body}</svg>`;
 
   // 안내자 부엉이 "라우" — mood: happy | ok | worried | scared | proud
+  // 외곽선 없이 면과 빛으로 그려요. 한 화면에 여러 마리가 나와도 겹치지 않게 그라데이션 id에 번호를 붙여요.
+  let owlNo = 0;
   function owl(mood = "ok") {
+    const k = `rau${++owlNo}`, u = (n) => `url(#${k}${n})`;
+    const grad = (type, n, attr, stops) => `<${type}Gradient id="${k}${n}" ${attr}>${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</${type}Gradient>`;
+    const line = (d, color, w, extra = "") => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+    const both = (s) => `${s}<g transform="matrix(-1 0 0 1 120 0)">${s}</g>`; // 왼쪽만 그리고 오른쪽은 뒤집어요
+    const DARK = "#2a1a12";
+
+    // 눈: r = 눈 크기, p = 눈동자 크기, lid = 위 눈꺼풀이 덮는 정도
+    const eye = (x, r, p, lid) => {
+      const y = 48, top = y - r + lid;
+      return `<clipPath id="${k}e${x}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
+        <circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="#5a3a26"/>
+        <circle cx="${x}" cy="${y}" r="${r}" fill="${u("iris")}"/>
+        <circle cx="${x}" cy="${y + .4}" r="${p}" fill="#1b100b"/>
+        <circle cx="${x + p * .5}" cy="${y - p * .5}" r="${Math.max(1.1, p * .34)}" fill="#fff"/>
+        <circle cx="${x - p * .55}" cy="${y + p * .6}" r=".7" fill="#fff" opacity=".7"/>
+        ${lid ? `<g clip-path="url(#${k}e${x})"><path d="M${x - r - 1} ${y - r - 1} H${x + r + 1} V${top} Q${x} ${top - 2.4} ${x - r - 1} ${top} Z" fill="#c9a079"/>${line(`M${x - r - 1} ${top} Q${x} ${top - 2.4} ${x + r + 1} ${top}`, DARK, 1.5)}</g>` : ""}`;
+    };
+    // 웃는 눈
+    const smile = (x) => line(`M${x - 8} 50 Q${x} 40.500 ${x + 8} 50`, DARK, 2.8) + line(`M${x - 6.500} 52.500 Q${x} 49 ${x + 6.500} 52.500`, "#b98d66", 1, 'opacity=".6"');
+    const pair = (r, p, lid) => eye(45, r, p, lid) + eye(75, r, p, lid);
     const eyes = {
-      happy: `<path d="M34 54 q10 -10 20 0" fill="none" ${S}/><path d="M66 54 q10 -10 20 0" fill="none" ${S}/>`,
-      proud: `<path d="M34 54 q10 -10 20 0" fill="none" ${S}/><path d="M66 54 q10 -10 20 0" fill="none" ${S}/><path d="M22 34 l6 4 M98 34 l-6 4" ${S}/>`,
-      ok: `<circle cx="44" cy="52" r="13" fill="#fff" ${S}/><circle cx="76" cy="52" r="13" fill="#fff" ${S}/><circle cx="46" cy="53" r="6" fill="${INK}"/><circle cx="78" cy="53" r="6" fill="${INK}"/><circle cx="48" cy="51" r="2" fill="#fff"/><circle cx="80" cy="51" r="2" fill="#fff"/>`,
-      worried: `<circle cx="44" cy="54" r="12" fill="#fff" ${S}/><circle cx="76" cy="54" r="12" fill="#fff" ${S}/><circle cx="44" cy="57" r="5" fill="${INK}"/><circle cx="76" cy="57" r="5" fill="${INK}"/><path d="M32 38 l20 6 M88 38 l-20 6" ${S}/>`,
-      scared: `<circle cx="44" cy="52" r="14" fill="#fff" ${S}/><circle cx="76" cy="52" r="14" fill="#fff" ${S}/><circle cx="44" cy="52" r="3.5" fill="${INK}"/><circle cx="76" cy="52" r="3.5" fill="${INK}"/><path d="M30 34 l18 -4 M90 34 l-18 -4" ${S}/>`,
-    }[mood] || "";
-    const beak = mood === "scared" ? `<ellipse cx="60" cy="70" rx="6" ry="7" fill="#ffb23d" ${S}/>` : `<path d="M53 64 L60 74 L67 64 Z" fill="#ffb23d" ${S}/>`;
+      happy: smile(45) + smile(75),
+      proud: smile(45) + smile(75),
+      ok: pair(8.6, 4.9, 2.6),
+      worried: pair(8.4, 4.4, 3.4) + both(line("M35 39.500 Q43 38 51 33.500", "#4a2e1e", 2.4)),
+      scared: pair(9.4, 2.8, 0) + both(line("M35 36 Q43 30.500 52 33", "#4a2e1e", 2.4)),
+    }[mood] || pair(8.6, 4.9, 2.6);
+
+    // 가슴 깃털: 작은 V 무늬를 어긋나게
+    const chest = [[84, [50, 60, 70]], [91, [45, 55, 65, 75]], [98, [50, 60, 70]]]
+      .map(([y, xs]) => xs.map((x) => line(`M${x - 3} ${y} Q${x} ${y + 3.600} ${x + 3} ${y}`, "#b88a5c", 1.2, 'opacity=".65"')).join("")).join("");
+
     return svg("0 0 120 120", `
-      <ellipse cx="64" cy="112" rx="36" ry="5" fill="${INK}" opacity=".18"/>
-      <path d="M26 30 L34 12 L46 26 Z" fill="#a0785a" ${S}/><path d="M94 30 L86 12 L74 26 Z" fill="#a0785a" ${S}/>
-      <ellipse cx="60" cy="66" rx="42" ry="44" fill="#a0785a" ${S}/>
-      <ellipse cx="20" cy="74" rx="9" ry="20" fill="#8a6447" ${S} transform="rotate(12 20 74)"/>
-      <ellipse cx="100" cy="74" rx="9" ry="20" fill="#8a6447" ${S} transform="rotate(-12 100 74)"/>
-      <ellipse cx="60" cy="88" rx="26" ry="20" fill="#f3e3c3" ${S}/>
-      <circle cx="60" cy="90" r="11" fill="#fff" ${S}/><path d="M60 90 V83 M60 90 h6" ${S}/>
-      <path d="M30 70 q30 16 60 0 l2 8 q-32 16 -64 0 Z" fill="#1f9e7f" ${S}/>
-      <path d="M80 76 l10 20 l-10 -2 z" fill="#1f9e7f" ${S}/>
-      ${eyes}${beak}
-      <path d="M44 108 v6 M52 108 v6 M68 108 v6 M76 108 v6" ${S}/>`, `owl owl-${mood}`);
+      <defs>
+        ${grad("linear", "body", 'x1="0" y1="0" x2="0" y2="1"', [[0, "#8a5c40"], [.55, "#6b432e"], [1, "#442a1d"]])}
+        ${grad("linear", "wing", 'x1="0" y1="0" x2="0" y2="1"', [[0, "#6f4631"], [1, "#2f1c13"]])}
+        ${grad("radial", "face", 'cx=".5" cy=".42" r=".62"', [[0, "#fffaf0"], [.7, "#f3e2c6"], [1, "#d9bb94"]])}
+        ${grad("linear", "belly", 'x1="0" y1="0" x2="0" y2="1"', [[0, "#f6e6cb"], [1, "#d3b087"]])}
+        ${grad("radial", "iris", 'cx=".5" cy=".65" r=".6"', [[0, "#ffd36b"], [.6, "#d98a1f"], [1, "#7a4210"]])}
+        ${grad("linear", "gold", 'x1="0" y1="0" x2="1" y2="1"', [[0, "#fff0b8"], [.45, "#d9a93f"], [1, "#8c6218"]])}
+        ${grad("linear", "beak", 'x1="0" y1="0" x2="0" y2="1"', [[0, "#f2c45a"], [1, "#a96a17"]])}
+        ${grad("linear", "scarf", 'x1="0" y1="0" x2="0" y2="1"', [[0, "#23806a"], [1, "#0d4739"]])}
+        ${grad("radial", "shade", 'cx=".5" cy=".5" r=".5"', [[0, "#16223d"], [1, "#16223d00"]])}
+      </defs>
+      <ellipse cx="60" cy="113.500" rx="36" ry="5" fill="${u("shade")}" opacity=".4"/>
+      ${both(`<path d="M30 36 C23 24 21 13 23 5 C31 11 42 17 51 22 Z" fill="${u("wing")}"/>${line("M26 11 C30 18 36 24 42 27", "#c39370", 1.3, 'opacity=".75"')}`)}
+      <path d="M60 15 C87 15 99 36 99 62 C99 91 83 109 60 109 C37 109 21 91 21 62 C21 36 33 15 60 15 Z" fill="${u("body")}"/>
+      <path d="M60 71 C76 71 83 84 81 95 C78 104 70 108 60 108 C50 108 42 104 39 95 C37 84 44 71 60 71 Z" fill="${u("belly")}"/>
+      ${chest}
+      ${both(`<path d="M26 56 C16 70 18 93 38 105 C43 92 40 70 26 56 Z" fill="${u("wing")}"/>${line("M26 70 C25 82 29 92 36 100 M31 69 C33 79 35 87 38 93", "#a97a58", 1, 'opacity=".6"')}`)}
+      <path d="M60 33 C53 25 31 27 29 47 C28 62 43 73 60 77 C77 73 92 62 91 47 C89 27 67 25 60 33 Z" fill="${u("face")}" stroke="#a87b54" stroke-width="1.4"/>
+      ${line("M60 33 V24 M54 27 L50 21.500 M66 27 L70 21.500", "#d3ac85", 1.2, 'opacity=".7"')}
+      ${eyes}
+      <path d="M55.500 56 Q60 53.500 64.500 56 Q63.500 63 60 67.500 Q56.500 63 55.500 56 Z" fill="${u("beak")}"/>
+      ${mood === "scared" ? '<ellipse cx="60" cy="67.500" rx="2.800" ry="3" fill="#4a2410"/>' : ""}
+      ${line("M60 56 V61", "#ffe7a6", 1, 'opacity=".8"')}
+      <path d="M31 68 Q60 86 89 68 L91 76 Q60 96 29 76 Z" fill="${u("scarf")}"/>
+      <path d="M76 80 L87 77 L91 99 L84 97 L80 101 Z" fill="${u("scarf")}"/>
+      ${line("M32 71 Q60 89 88 71", "#6fc3a8", .9, 'opacity=".55"')}
+      ${line("M55 83 Q53 87 56 89", u("gold"), 1.2)}
+      <circle cx="60" cy="95" r="8.600" fill="${u("gold")}"/><circle cx="60" cy="95" r="6.300" fill="#fffdf6"/>
+      ${line("M60 95 V90.800 M60 95 L63.200 96.600", "#3a2a18", 1.3)}
+      <circle cx="60" cy="95" r="1" fill="#8c6218"/><circle cx="60" cy="86.200" r="1.800" fill="${u("gold")}"/>
+      ${both(line("M48 108 q-1 3 -4 4.500 M50 108.500 v4.500 M52 108 q1 3 4 4.500", "#b77a22", 2.4))}
+      ${mood === "proud" ? both('<path d="M15 27 l1.800 5 5 1.800 -5 1.800 -1.800 5 -1.800 -5 -5 -1.800 5 -1.800 Z" fill="#e5ad2f"/>') : ""}
+      ${mood === "scared" ? '<path d="M95 34 q6 8 2.500 11 q-3.500 2.500 -6 -1 q-1.500 -3.500 3.500 -10 Z" fill="#8cc7f2"/>' : ""}`, `owl owl-${mood}`);
   }
 
   // 돼지저금통 열기구 (3D가 안 될 때 대신 보여주는 그림)
