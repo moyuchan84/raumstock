@@ -266,11 +266,23 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
 .coin3d .cf { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 2.2rem; color: #7a4f00; background: radial-gradient(circle at 35% 30%, #fff2b8, #ffc83d 45%, #c98a12 100%); box-shadow: inset 0 0 0 5px #e0a92a, inset 0 0 0 8px #ffd76a, 0 10px 30px rgb(255 200 61 / .35); backface-visibility: hidden; }
 .coin3d .back { transform: rotateY(180deg); }
 @keyframes spin { to { transform: rotateY(360deg); } }
-.sp-modes { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sp-modes button { display: grid; gap: 2px; justify-items: start; text-align: left; padding: 14px; border-radius: 16px; background: rgb(18 26 46 / .9); border: 1px solid var(--line); backdrop-filter: blur(6px); }
-.sp-modes button:first-child { grid-column: 1 / -1; background: var(--accent); color: #141a2b; border-color: var(--accent); }
-.sp-modes button:first-child small { color: #3b3313; }
-.sp-modes span { font-size: 1.4rem; } .sp-modes b { font-size: 1.05rem; } .sp-modes small { color: var(--muted); font-size: .78rem; }
+/* 시작 화면: 처음이면 큰 두 개 중 하나, 익숙해지면 작은 칸 */
+.sp-q { width: 100%; text-align: left; font-size: .8rem; font-weight: 700; color: var(--muted); margin: 8px 0 -2px 2px; }
+.sp-main { width: 100%; display: grid; gap: 10px; }
+.sp-big, .sp-resume { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; padding: 16px; border-radius: 18px; text-decoration: none; transition: transform .15s; }
+.sp-big:active, .sp-resume:active, .sp-more button:active { transform: scale(.98); }
+.sp-big .sp-ic, .sp-resume .sp-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; background: rgb(255 255 255 / .45); }
+.sp-tx { display: grid; gap: 2px; } .sp-tx b { font-size: 1.15rem; font-weight: 800; } .sp-tx small { font-size: .82rem; line-height: 1.4; }
+.sp-big i, .sp-resume i { font-style: normal; font-size: 1.6rem; font-weight: 700; opacity: .7; }
+.sp-kid { color: #16223d; background: linear-gradient(135deg, #ffb3c7, #ffd76a); } .sp-kid small { color: #4a3a2a; }
+.sp-adult { color: #141a2b; background: var(--accent); } .sp-adult small { color: #3b3313; }
+.sp-resume { color: var(--text); background: rgb(18 26 46 / .92); border: 2px solid var(--mint); margin-bottom: 2px; }
+.sp-resume .sp-ic { background: var(--mint); color: #0b1020; font-size: 1.1rem; } .sp-resume small { color: var(--muted); }
+.sp-resume[hidden] { display: none; }
+.sp-more { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sp-more.sp-two { grid-template-columns: 1fr 1fr; }
+.sp-more button { display: grid; gap: 2px; justify-items: start; text-align: left; padding: 12px; border-radius: 14px; background: rgb(18 26 46 / .9); border: 1px solid var(--line); backdrop-filter: blur(6px); transition: transform .15s; }
+.sp-more span { font-size: 1.25rem; } .sp-more b { font-size: .95rem; } .sp-more small { color: var(--muted); font-size: .74rem; line-height: 1.35; }
 .sp-note { font-size: .72rem; color: var(--muted); margin-top: 6px; }
 
 /* 스테이지 */
@@ -310,9 +322,6 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
 .yq { grid-template-columns: 1fr 1fr; display: grid; }
 .reveal.ok { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .chap.mpcard { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-.sp-modes .sp-kid { grid-column: 1 / -1; display: grid; gap: 2px; justify-items: start; padding: 14px; border-radius: 16px; text-decoration: none; color: #16223d; background: linear-gradient(135deg, #ffb3c7, #ffd76a); }
-.sp-modes .sp-kid small { color: #4a3a2a; font-size: .78rem; } .sp-modes .sp-kid span { font-size: 1.4rem; } .sp-modes .sp-kid b { font-size: 1.05rem; }
-.sp-modes .sp-mp { grid-column: 1 / -1; background: linear-gradient(135deg, #3a2d6b, #1b2a4d); }
 .mpbar { background: var(--surface); border: 1px solid var(--accent); border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
 .mphead { display: flex; justify-content: space-between; align-items: baseline; }
 .mpboard { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -331,7 +340,6 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
 .sel, .fld input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .code { color: var(--accent); letter-spacing: .03em; }
 .chap.teachcard { border-color: color-mix(in srgb, var(--mint) 45%, var(--line)); }
-.sp-modes .sp-teach { background: linear-gradient(135deg, #17463f, #1b2a4d); }
 .tcnt { font-size: .9rem; color: var(--muted); font-weight: 500; }
 .thist { display: grid; gap: 4px; }
 .thist .hrow { display: grid; grid-template-columns: 78px 1fr 26px; gap: 8px; align-items: center; font-size: .8rem; }
@@ -369,6 +377,16 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
 @keyframes intrologo-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes intrologo-out { to { opacity: 0; visibility: hidden; } }
 @media print { .intrologo { display: none; } }
+/* 시작 화면 마무리: 선 아이콘 + 네이비·아이보리·골드 */
+.sp-ic svg, .sp-sm svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.sp-sm { color: #d9bd7a; margin-bottom: 4px; }
+.sp-big { border: 1px solid transparent; }
+.sp-kid { color: #1b2438; background: linear-gradient(135deg, #fbf7ec, #ece2c9); } .sp-kid small { color: #5d5a50; }
+.sp-kid .sp-ic { background: #1b2438; color: #e6c371; }
+.sp-adult { color: #f4efe2; background: linear-gradient(135deg, #25355c, #172038); border-color: rgb(230 195 113 / .55); } .sp-adult small { color: #b9c1d6; }
+.sp-adult .sp-ic { background: rgb(230 195 113 / .14); color: #e6c371; }
+.sp-resume .sp-ic svg { fill: currentColor; stroke: none; }
+.sp-big i { font-weight: 400; }
 </style>
 
 <div id="intrologo" class="intrologo" aria-hidden="true">
@@ -406,14 +424,23 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
     <p class="eyebrow">RAUMSTOCK ACADEMY</p>
     <h1>라움스톡</h1>
     <p class="sp-tag">진짜 시장의 기록으로<br>투자의 흐름을 배워요</p>
-    <div class="sp-modes">
-      <a href="kid.html" class="sp-kid"><span>🧒</span><b>꼬마 탐험가</b><small>7~9세 · 그림과 소리로 떠나는 2020년 여행</small></a>
-      <button data-splash="story"><span>📖</span><b>스토리</b><small>2020년 실제 시장 · 7장</small></button>
-      <button data-splash="stage"><span>🏁</span><b>스테이지</b><small>1987 → 2023 실제 14 · 가상 7</small></button>
-      <button data-splash="random"><span>🎲</span><b>랜덤 도전</b><small>실제 또는 가상, 매번 다르게</small></button>
-      <button data-splash="train"><span>🎯</span><b>실전 훈련</b><small>진실과 오해 · 선택의 순간</small></button>
-      <button data-splash="teach" class="sp-mp sp-teach"><span>🏫</span><b>교실 모드</b><small>선생님과 반 전체가 함께</small></button>
-      <button data-splash="mp" class="sp-mp"><span>👥</span><b>함께 하기</b><small>서버 없이 근거리 대전 · 코드 대결</small></button>
+    <!-- 처음 온 사람은 위의 큰 두 개 중 하나만 고르면 돼요. 나머지는 익숙해진 뒤에. -->
+    <button id="sp-resume" class="sp-resume" data-splash="story" hidden><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="sp-tx"><b>이어서 하기</b><small></small></span><i aria-hidden="true">›</i></button>
+    <p class="sp-q" id="sp-first">처음이라면 여기서 시작하세요</p>
+    <div class="sp-main">
+      <a href="kid.html" class="sp-big sp-kid"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="12" r="2.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M15 20c.3-2 1-3.2 2.3-3.5 2 0 3.700 1 4.200 3.5"/></svg></span><span class="sp-tx"><b>아이와 함께</b><small>7~9세 · 그림과 소리로 떠나는 2020년 여행</small></span><i aria-hidden="true">›</i></a>
+      <button class="sp-big sp-adult" data-splash="story"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span><span class="sp-tx"><b>어른 혼자 배우기</b><small>1장부터 차근차근 · 2020년 실제 시장</small></span><i aria-hidden="true">›</i></button>
+    </div>
+    <p class="sp-q">조금 익숙해졌다면</p>
+    <div class="sp-more">
+      <button data-splash="stage"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 3.5V8H8M12 7.5V12l3 2"/></svg></span><b>역사 속 장</b><small>1987~2023년</small></button>
+      <button data-splash="random"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c1.7 0 2.8-1 3.7-2.5M13.300 9.5C14.200 8 15.300 7 17 7h3M17.5 4.5L20 7l-2.5 2.5M17.5 14.5L20 17l-2.5 2.5"/></svg></span><b>랜덤 도전</b><small>매번 다른 장</small></button>
+      <button data-splash="train"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><b>연습 문제</b><small>오해 · 차트 · 선택</small></button>
+    </div>
+    <p class="sp-q">여럿이 함께</p>
+    <div class="sp-more sp-two">
+      <button data-splash="teach"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5zM6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/></svg></span><b>교실 모드</b><small>선생님과 반 전체</small></button>
+      <button data-splash="mp"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.5-3.5 2.7-5 5.5-5s5 1.5 5.5 5M15 14.5c3 0 5 1.5 5.5 4.5"/></svg></span><b>친구와 겨루기</b><small>가까이 있는 친구와</small></button>
     </div>
     <p class="sp-note">교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>
   </div>

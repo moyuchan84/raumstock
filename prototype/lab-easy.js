@@ -25,7 +25,7 @@ window.RAUM_LAB_EASY = (K) => {
       const face = now >= prev ? "올랐어요 😊" : "내렸어요 😮";
       return {
         title: "💻 화상 수업 가게의 값표",
-        body: pic(`${coins(now)}<p class="center">2020년 <b>${m + 1}월 끝</b> · 지난번보다 ${face}</p>${graph([{ ys: ys.slice(0, ends[m] + 1), color: "#2f6fe4" }], { base: 10, len: ys.length, left: "1월", right: "12월" })}${m < 11 ? tap("📅 한 달 넘기기", "m", m + 1, "wide") : `<p class="center">한 해가 끝났어요!</p>`}`),
+        body: pic(`${coins(now)}<p class="center">2020년 <b>${m + 1}월 끝</b> · 지난번보다 ${face}</p>${graph([{ ys: ys.slice(0, ends[m] + 1), color: "#3563b8" }], { base: 10, len: ys.length, left: "1월", right: "12월" })}${m < 11 ? tap("📅 한 달 넘기기", "m", m + 1, "wide") : `<p class="center">한 해가 끝났어요!</p>`}`),
         text: m < 11 ? "1월에 동전 10개였어요. 한 달씩 넘겨 봐요." : `쑥 올랐다가, 마지막에는 뚝 내려갔어요. 그래도 12월 끝에는 ${c1(now)}개예요.`,
         wait: m < 11,
         tapSay: `${m + 1}월 끝. 동전 ${c1(now)}개. ${face.split(" ")[0]}`,
@@ -83,7 +83,7 @@ window.RAUM_LAB_EASY = (K) => {
       const chips = STORES.map((s) => `<button class="tap ${P[`b_${s}`] ? "on" : ""}" data-act="labflip" data-k="b_${s}" aria-pressed="${!!P[`b_${s}`]}">${label(s)}</button>`).join("");
       return {
         title: "바구니에 담아 봐요",
-        body: pic(`<div class="chips">${chips}</div>`) + card(x ? `<p class="center">🧺 ${picked.map((s) => NAMES[s][0]).join(" ")} 에 동전 10개를 똑같이 나눠 담았어요</p>${graph([{ ys: x.ys, color: "#e8590c" }], { base: 10, left: "1월", right: "12월" })}${rows([["📉 가는 동안 가장 적을 때", `${c1(x.low)}개`], ["🏁 연말", `${c1(x.end)}개`]])}` : `<p class="center">🧺 아직 비어 있어요</p>`),
+        body: pic(`<div class="chips">${chips}</div>`) + card(x ? `<p class="center">🧺 ${picked.map((s) => NAMES[s][0]).join(" ")} 에 동전 10개를 똑같이 나눠 담았어요</p>${graph([{ ys: x.ys, color: "#b8621b" }], { base: 10, left: "1월", right: "12월" })}${rows([["📉 가는 동안 가장 적을 때", `${c1(x.low)}개`], ["🏁 연말", `${c1(x.end)}개`]])}` : `<p class="center">🧺 아직 비어 있어요</p>`),
         text: picked.length < 3 ? "먼저 한 곳만 담아 보고, 세 곳 이상으로 늘려 봐요. 2020년 길이 어떻게 바뀔까요?" : "넣고 빼 보면서 길이 얼마나 흔들리는지 봐요. 여러 곳을 담으면 한 곳의 영향이 작아져요. 늘 더 많아지는 건 아니에요.",
         wait: picked.length < 3 && !P.three,
         tapSay: x ? `가장 적을 때 ${c1(x.low)}개, 연말 ${c1(x.end)}개.` : "바구니가 비었어요.",
@@ -93,7 +93,7 @@ window.RAUM_LAB_EASY = (K) => {
       const b = stat("SPY");
       return {
         title: "아주 큰 바구니",
-        body: pic(`<p class="center">🧺 <b>S&amp;P 500</b>: 미국 큰 회사 약 500곳을 담아요</p>${graph([{ ys: b.ys, color: "#1f9e7f" }], { base: 10, left: "1월", right: "12월" })}`),
+        body: pic(`<p class="center">🧺 <b>S&amp;P 500</b>: 미국 큰 회사 약 500곳을 담아요</p>${graph([{ ys: b.ys, color: "#1d6f5b" }], { base: 10, left: "1월", right: "12월" })}`),
         text: "500곳이나 담은 바구니는 2020년에 어땠을까요?",
         ask: { key: "down", q: "큰 바구니는 안 내려갈까?", opts: ["🛡️ 안 내려가", "📉 내려갈 수 있어", "🤷 모르겠어"], reply: () => `봄에 동전 10개가 <b>${c1(b.low)}개</b>까지 내려갔고, 연말에는 ${c1(b.end)}개였어요. 큰 바구니도 크게 내려갈 수 있어요.` },
       };
@@ -123,7 +123,7 @@ window.RAUM_LAB_EASY = (K) => {
     const result = finished ? card(rows(PICK.map((p, v) => [`${p}${v === choice ? " <em>내가 고른 것</em>" : ""}`, `${c1(t.out[v])}개`, v === choice ? "mine" : ""]))) : "";
     return {
       title: name,
-      body: pic(`${coins(mine)}<p class="center">${K.ym(t.d[i])}${afterHit && choice !== 2 ? ` · 가게 값만 따라갔다면 ${c1(price)}개` : ""}</p>${graph([{ ys: t.ys.slice(0, i + 1), color: "#2f6fe4" }], { base: 12, len: t.ys.length, left: "시작", right: "끝" })}${control}`) + result,
+      body: pic(`${coins(mine)}<p class="center">${K.ym(t.d[i])}${afterHit && choice !== 2 ? ` · 가게 값만 따라갔다면 ${c1(price)}개` : ""}</p>${graph([{ ys: t.ys.slice(0, i + 1), color: "#3563b8" }], { base: 12, len: t.ys.length, left: "시작", right: "끝" })}${control}`) + result,
       text: finished ? (t.out[2] > t.out[0] ? "이번에는 그대로 둔 쪽이 더 많았어요." : "이번에는 판 쪽이 더 많았어요.") : asking ? "처음 약속대로 해도 되고, 다시 생각해서 바꿔도 돼요." : "동전 10개로 샀어요. 시간을 넘겨 봐요.",
       wait: !finished,
       tapSay: asking ? "목표에 닿았어요. 다시 확인할 때예요. 어떻게 할까요?" : finished ? "끝까지 왔어요. 세 가지를 비교해 봐요." : `동전 ${c1(mine)}개.`,
@@ -152,7 +152,7 @@ window.RAUM_LAB_EASY = (K) => {
     const face = !y ? "" : y.end < 8 ? "😟 많이 줄어 있어요" : y.end < 10 ? "🤔 처음보다 조금 적어요" : "😊 처음보다 많아요";
     return {
       title: name,
-      body: pic(`${coins(now)}<p class="center">${y ? `<b>${n}년째</b> (${y.y}년 끝) · ${face}<br><small>그해 가장 적었을 때 ${c1(y.low)}개</small>` : `${L.from}년 첫 거래일에 10개로 시작`}</p>${graph([{ ys: L.ys.slice(0, n * 12 + 1), color: "#1f9e7f" }], { base: 10, len: L.ys.length, left: `${L.from}`, right: `${L.to}` })}${finished ? "" : tap("🗓️ 한 해 넘기기", key, n + 1, "wide")}`),
+      body: pic(`${coins(now)}<p class="center">${y ? `<b>${n}년째</b> (${y.y}년 끝) · ${face}<br><small>그해 가장 적었을 때 ${c1(y.low)}개</small>` : `${L.from}년 첫 거래일에 10개로 시작`}</p>${graph([{ ys: L.ys.slice(0, n * 12 + 1), color: "#1d6f5b" }], { base: 10, len: L.ys.length, left: `${L.from}`, right: `${L.to}` })}${finished ? "" : tap("🗓️ 한 해 넘기기", key, n + 1, "wide")}`),
       text: finished ? outro : intro,
       wait: !finished,
       tapSay: y ? `${n}년째. 동전 ${c1(y.end)}개.${finished ? ` ${outro}` : ""}` : "",

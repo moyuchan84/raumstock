@@ -32,7 +32,7 @@ window.RAUM_KID_LAB = ({ $, c1, say, done, seen, show, exit, mode }) => {
     const line = (l) => (l.ys.length > 1
       ? `<polyline fill="none" stroke="${l.color}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${l.ys.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}"/>`
       : `<line x1="0" x2="3" y1="${Y(l.ys[0])}" y2="${Y(l.ys[0])}" stroke="${l.color}" stroke-width="6" vector-effect="non-scaling-stroke"/>`);
-    return `<div class="lgraph"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${mark ? `<rect x="${X(mark[0])}" y="0" width="${(X(mark[1]) - X(mark[0])).toFixed(1)}" height="100" fill="#ffc83d" opacity=".35"/>` : ""}${base === undefined ? "" : `<line x1="0" x2="200" y1="${Y(base)}" y2="${Y(base)}" stroke="#8c99b8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`}${lines.map(line).join("")}</svg><div class="ax"><span>${left}</span><span>${right}</span></div></div>`;
+    return `<div class="lgraph"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${mark ? `<rect x="${X(mark[0])}" y="0" width="${(X(mark[1]) - X(mark[0])).toFixed(1)}" height="100" fill="#d9ac4a" opacity=".35"/>` : ""}${base === undefined ? "" : `<line x1="0" x2="200" y1="${Y(base)}" y2="${Y(base)}" stroke="#8c99b8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`}${lines.map(line).join("")}</svg><div class="ax"><span>${left}</span><span>${right}</span></div></div>`;
   }
   // 이익 막대 두 개 (단위: 억 달러)
   function profit(sym, title = "🏪 1년 이익") {

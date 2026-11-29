@@ -25,7 +25,7 @@ window.RAUM_LAB_FULL = (K) => {
       }),
       () => ({
         title: `${company(sym)}의 주가`,
-        body: card(`<h2>2020년 주가</h2>${graph([{ ys: p.slice(START, END + 1), color: "#2f6fe4" }], { mark: [a - START, b - START], left: "1월", right: "12월" })}${rows([[`${md(from)} → ${md(to)}`, `<span class="down">▼ ${drop}%</span>`], ["2020년 1년 전체", `<span class="${dir(p[END] / p[START])}">${pct(p[END] / p[START])}</span>`]])}`) + card(`<p>${why}</p><p class="small">⏰ 연간 이익은 회계연도가 끝난 뒤에 발표돼요. 노란 기간에는 이 숫자를 아직 다 알 수 없었어요.</p>`),
+        body: card(`<h2>2020년 주가</h2>${graph([{ ys: p.slice(START, END + 1), color: "#3563b8" }], { mark: [a - START, b - START], left: "1월", right: "12월" })}${rows([[`${md(from)} → ${md(to)}`, `<span class="down">▼ ${drop}%</span>`], ["2020년 1년 전체", `<span class="${dir(p[END] / p[START])}">${pct(p[END] / p[START])}</span>`]])}`) + card(`<p>${why}</p><p class="small">⏰ 연간 이익은 회계연도가 끝난 뒤에 발표돼요. 노란 기간에는 이 숫자를 아직 다 알 수 없었어요.</p>`),
         text: `노란 기간에 주가는 ${drop}% 내렸어요. 연간 이익이 늘어난 해에도 주가는 크게 내릴 수 있어요.`,
       }),
     ];
@@ -99,7 +99,7 @@ window.RAUM_LAB_FULL = (K) => {
       const over = (x) => (x.low < limit ? `정한 ${limit}보다 더 내려갔어요` : `정한 ${limit} 아래로는 내려가지 않았어요`);
       return {
         title: "같은 2020년, 두 길",
-        body: card(`${graph([{ ys: a.ys, color: "#e8590c" }, { ys: b.ys, color: "#1f9e7f" }], { base: limit, left: "1월", right: "12월" })}<p class="legend"><span style="color:#e8590c">━ ${company(sym)}</span> <span style="color:#1f9e7f">━ S&amp;P 500 ETF</span> <span class="muted">┅ 내가 정한 선</span></p>${table(["10으로 시작", NAMES[sym][2], "ETF"], [["연말", c1(a.end), c1(b.end)], ["가장 낮을 때", c1(a.low), c1(b.low)], ["하루 5% 넘게 움직인 날", `${a.wild}일`, `${b.wild}일`]])}`) + card(`<p>${NAMES[sym][2]}: ${over(a)}.<br>S&amp;P 500 ETF: ${over(b)}.</p><p class="small">연말 결과만 보지 말고, 가는 동안 얼마나 흔들렸는지도 함께 봐요.</p>`),
+        body: card(`${graph([{ ys: a.ys, color: "#b8621b" }, { ys: b.ys, color: "#1d6f5b" }], { base: limit, left: "1월", right: "12월" })}<p class="legend"><span style="color:#b8621b">━ ${company(sym)}</span> <span style="color:#1d6f5b">━ S&amp;P 500 ETF</span> <span class="muted">┅ 내가 정한 선</span></p>${table(["10으로 시작", NAMES[sym][2], "ETF"], [["연말", c1(a.end), c1(b.end)], ["가장 낮을 때", c1(a.low), c1(b.low)], ["하루 5% 넘게 움직인 날", `${a.wild}일`, `${b.wild}일`]])}`) + card(`<p>${NAMES[sym][2]}: ${over(a)}.<br>S&amp;P 500 ETF: ${over(b)}.</p><p class="small">연말 결과만 보지 말고, 가는 동안 얼마나 흔들렸는지도 함께 봐요.</p>`),
         text: `10이 가장 낮을 때 ${NAMES[sym][2]}은(는) ${c1(a.low)}, ETF는 ${c1(b.low)}였어요.`,
       };
     },
@@ -130,7 +130,7 @@ window.RAUM_LAB_FULL = (K) => {
     const t = target(c.set, c.sym), mine = P.rule ?? 2;
     return {
       title: c.name,
-      body: card(`${graph([{ ys: t.ys, color: "#2f6fe4" }], { base: 12, left: ym(t.d[0]), right: ym(t.d.at(-1)) })}<p class="legend muted">┅ 목표 12 (+20%) · ${t.hit < 0 ? "목표에 닿지 않았어요" : `${md(t.d[t.hit])}에 처음 닿았어요`} · 가장 높을 때 ${c1(t.top)}</p>${rows(RULES.map((r, i) => [`${r}${i === mine ? " <em>내 약속</em>" : ""}`, c1(t.out[i]), i === mine ? "mine" : ""]))}`),
+      body: card(`${graph([{ ys: t.ys, color: "#3563b8" }], { base: 12, left: ym(t.d[0]), right: ym(t.d.at(-1)) })}<p class="legend muted">┅ 목표 12 (+20%) · ${t.hit < 0 ? "목표에 닿지 않았어요" : `${md(t.d[t.hit])}에 처음 닿았어요`} · 가장 높을 때 ${c1(t.top)}</p>${rows(RULES.map((r, i) => [`${r}${i === mine ? " <em>내 약속</em>" : ""}`, c1(t.out[i]), i === mine ? "mine" : ""]))}`),
       text: c.msg,
     };
   };
@@ -159,7 +159,7 @@ window.RAUM_LAB_FULL = (K) => {
 
   // ---------- ⑤ 10년의 기다림 ----------
   const yearTable = (L) => table(["해", "연말", "그해 최저"], L.years.map((y) => [`${y.y}`, `<span class="${dir(y.end / 10)}">${c1(y.end)}</span>`, c1(y.low)]));
-  const longGraph = (L) => graph([{ ys: L.ys, color: "#1f9e7f" }], { base: 10, left: `${L.from}년`, right: `${L.to}년` });
+  const longGraph = (L) => graph([{ ys: L.ys, color: "#1d6f5b" }], { base: 10, left: `${L.from}년`, right: `${L.to}년` });
   const longNote = "10으로 시작해 한 번 사고 그대로 둔 계산이에요. 배당을 반영한 수정 종가이고, 세금·수수료·환율·물가는 넣지 않았어요.";
   const spy = (id, title, text) => () => { const L = long(id); return { title, body: card(longGraph(L) + yearTable(L)) + note(longNote), text: text(L) }; };
   const WAIT = [
