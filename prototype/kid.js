@@ -189,6 +189,7 @@
   // ---------- 그림 영상: 처음 3편 + 투자 학교 ----------
   // quiz: { q, a: 정답, no: [오답...], why } — 혼자 볼 때 영상 끝에 한 문제
   const BASIC = 3;
+  const PRE = 6; // GUIDES[0..5] = 여행 전에 보는 6편 (처음 3편 + 이익 · 재무제표 · 차트)
   const GUIDES = [
     { id: "g1", e: "🍕", title: "주식이 뭐야?", quiz: { q: "주식 한 조각을 사면 나는?", a: "👑 가게의 작은 주인", no: ["🛒 가게 손님", "🧑‍🍳 가게 직원"], why: "조각을 가지면 가게의 작은 주인이 돼요." }, scenes: [
       ["shop", "여기 맛있는 피자 가게가 있어요. 손님이 아주 많아요."],
@@ -207,10 +208,8 @@
       ["phone", "어른들은 스마트폰의 '증권 앱'으로 주식을 사고팔아요."],
       ["colors", "빨간색 세모는 값이 올랐다는 뜻, 파란색 세모는 내렸다는 뜻이에요."],
       ["buttons", "'사기'를 누르면 조각을 사고, '팔기'를 누르면 조각을 팔아요."],
-      ["coins", "꼬마 탐험가는 동전 10개로 연습해요. 동전 하나는 10만 원이에요."],
-      ["machine", "자, 이제 타임머신을 타고 2020년으로 가서, 진짜 값으로 연습해 봐요!"],
     ] },
-    // ----- 투자 학교 -----
+    // ----- 투자 학교 (4~6편은 여행 전에 먼저 봐요) -----
     { id: "g4", e: "🍋", title: "가게는 어떻게 돈을 벌까?", quiz: { q: "판 돈이 10,000원, 쓴 돈이 7,000원이면 이익은?", a: "3,000원", no: ["17,000원", "7,000원"], why: "판 돈에서 쓴 돈을 빼면 이익이에요. 10,000 − 7,000 = 3,000원!" }, scenes: [
       [pop(["🍋", "🥤", "🏪"], "작은 레모네이드 가게"), "작은 레모네이드 가게가 문을 열었어요. 한 컵에 천 원에 팔아요."],
       [bill("오늘 판 돈", [["🥤 컵 10개 팔았어요", "+10,000원", "up"]], ["🛒 매출", "10,000원"]), "오늘 10컵을 팔아서 만 원을 받았어요. 이렇게 물건을 팔아서 받은 돈을 '매출'이라고 해요."],
@@ -235,6 +234,8 @@
       [candles(false), "증권 앱에는 촛불처럼 생긴 막대도 있어요. 빨간 막대는 그날 시작보다 끝 값이 높았던 날, 파란 막대는 낮았던 날이에요."],
       [candles(true), "아래 작은 막대는 '거래량'이에요. 그날 조각을 얼마나 많이 사고팔았는지 보여 줘요. 높을수록 바빴던 날이에요."],
       [pop(["📈", "🔮", "❓"], "차트 = 지나간 일기"), "하지만 차트는 지나간 일만 알려 줘요. 내일 값은 차트도 몰라요!"],
+      ["coins", "꼬마 탐험가는 동전 10개로 연습해요. 동전 하나는 10만 원이에요."],
+      ["machine", "자, 이제 타임머신을 타고 2020년으로 가서, 진짜 값으로 연습해 봐요!"],
     ] },
     { id: "g7", e: "⚖️", title: "비싼 가게, 싼 가게", quiz: { q: "조각 1개가 2,000원, 조각이 10개면 가게 전체 값은?", a: "20,000원", no: ["2,000원", "12,000원"], why: "조각 값 × 조각 수 = 시가총액. 2,000 × 10 = 20,000원!" }, scenes: [
       [bill("가게 전체 값", [["🍕 조각 하나", "1,000원"], ["🔢 조각 수", "× 8개"]], ["🏪 시가총액", "8,000원", "up"]), "가게 전체 값은 조각 값에 조각 수를 곱하면 돼요. 천 원짜리 조각이 8개면 8천 원! 이걸 '시가총액'이라고 해요."],
@@ -487,7 +488,7 @@
   const tripGoing = () => (S.stop > 0 || S.step > 1) && !tripEnded();
   const guideStep = (i, kicker = "다음에 할 것") => ({ kicker, e: GUIDES[i].e, title: `${i + 1}편 · ${GUIDES[i].title}`, sub: i < BASIC ? "짧은 그림 영상" : "그림 영상 + 퀴즈 한 문제", attrs: `data-act="guide" data-i="${i}"` });
   const labStep = (x, kicker, sub) => ({ kicker, e: x.e, title: `겪어 보기 · ${x.title}`, sub, attrs: `data-act="labopen" data-i="${x.lab}" data-m="${mode()}"` });
-  // 보다 만 것이 있으면 이어서, 없으면 순서대로: 처음 3편 → 여행 → 투자 학교 → 겪어 보기 → 투자 비밀
+  // 보다 만 것이 있으면 이어서, 없으면 순서대로: 처음 3편 → 이익·재무제표·차트 3편 → 여행 → 나머지 투자 학교 → 겪어 보기 → 투자 비밀
   function nextStep() {
     const lab = LAB.pending();
     if (lab) return labStep(lab, "이어서 하기", `${lab.i + 1} / ${lab.n} 화면부터`);
@@ -497,8 +498,10 @@
     const unseen = (from, to) => { const i = GUIDES.slice(from, to).findIndex((g) => !L[g.id]); return i < 0 ? -1 : from + i; };
     let i = unseen(0, BASIC);
     if (i >= 0) return guideStep(i);
+    i = unseen(BASIC, PRE);
+    if (i >= 0) return guideStep(i);
     if (!L.trip && !tripEnded()) return tripStep("다음에 할 것", "동전 10개 · 가게 5곳 · 진짜 값");
-    i = unseen(BASIC, SCHOOL);
+    i = unseen(PRE, SCHOOL);
     if (i >= 0) return guideStep(i);
     const x = LAB.firstUnseen();
     if (x) return labStep(x, "다음에 할 것", mode() === "easy" ? "손으로 해 보는 짧은 체험" : "실제 기록으로 겪어 보기");
@@ -540,7 +543,7 @@
       ${fold("basic", "play", "처음 3편", count(0, BASIC), tiles(0, BASIC))}
       ${fold("trip", "trip", "2020년 여행", going ? `${STOPS[S.stop].title}까지 왔어요` : L.trip || tripEnded() ? "다녀왔어요 ✅" : "동전 10개 · 가게 5곳",
         `<div class="menu"><button class="big go" data-act="trip">${badge("trip")}<div>${going ? "여행 이어 하기" : tripEnded() ? "여행 결과 다시 보기" : "2020년 여행 떠나기"}</div></button>${started ? `<button class="big" data-act="restart">${badge("again")}<div>여행 처음부터<small>동전 10개로 다시 시작</small></div></button>` : ""}</div>`)}
-      ${fold("school", "school", "투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">이익 · 재무제표 · 차트 · 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
+      ${fold("school", "school", "투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">4~6편(이익 · 재무제표 · 차트)은 2020년 여행 전에 먼저 봐요. 그다음 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
       ${fold("labs", "lab", `겪어 보기 · ${grown ? "어른용" : "아이용"}`, "진짜 기록으로 한 걸음씩", `
         <div class="modes" role="group" aria-label="누가 볼까요?">
           <button data-act="mode" data-m="easy" class="${grown ? "" : "on"}" aria-pressed="${!grown}">아이가 볼래요</button>
