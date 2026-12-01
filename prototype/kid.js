@@ -10,6 +10,13 @@
 
   // Gemini 그림 목록: img/kid/list.js (scripts/gen-kid-images.mjs가 만듦). 없는 장면은 기본 그림(SVG)으로 보여 줘요.
   const IMGS = new Set(window.RAUM_KID_IMGS || []);
+  const imgSrc = (g, i) => `img/kid/${g.id}-${i + 1}.webp`;
+  // 영상을 열 때 그 편의 그림을 미리 받아 둬요. 장면이 바뀔 때 빈 화면이 보이지 않게.
+  const preloaded = new Map();
+  const preload = (g) => g.scenes.forEach((_, i) => {
+    if (!IMGS.has(`${g.id}-${i + 1}`) || preloaded.has(imgSrc(g, i))) return;
+    const im = new Image(); im.src = imgSrc(g, i); preloaded.set(im.getAttribute("src"), im);
+  });
 
   const SHOPS = [
     { sym: "ZM", e: "💻", kid: "화상 수업 가게", real: "줌", what: "컴퓨터로 얼굴을 보며 이야기하는 프로그램을 만들어요." },
@@ -95,8 +102,8 @@
       const a0 = (k * st - 90) * Math.PI / 180, a1 = ((k + 1) * st - 90) * Math.PI / 180, am = (a0 + a1) / 2;
       const p = (a, r) => `${(100 + Math.cos(a) * r).toFixed(1)} ${(100 + Math.sin(a) * r).toFixed(1)}`;
       w += `<g class="w ${k === 1 && n === 8 ? "pick" : ""}" style="--dx:${(Math.cos(am) * 12).toFixed(1)}px;--dy:${(Math.sin(am) * 12).toFixed(1)}px">
-        <path d="M100 100 L${p(a0, 80)} A80 80 0 0 1 ${p(a1, 80)} Z" fill="#e6c371" stroke="#1b2438" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="${(100 + Math.cos(am) * 52).toFixed(1)}" cy="${(100 + Math.sin(am) * 52).toFixed(1)}" r="${n > 8 ? 5 : 8}" fill="#c8434a" stroke="#1b2438" stroke-width="2"/></g>`;
+        <path d="M100 100 L${p(a0, 80)} A80 80 0 0 1 ${p(a1, 80)} Z" class="crust" stroke-linejoin="round"/>
+        <circle cx="${(100 + Math.cos(am) * 52).toFixed(1)}" cy="${(100 + Math.sin(am) * 52).toFixed(1)}" r="${n > 8 ? 3.500 : 5.500}" class="top"/></g>`;
     }
     return `<svg class="pizza" viewBox="0 0 200 200" aria-hidden="true">${w}</svg>`;
   }
@@ -105,25 +112,35 @@
     <div class="r"><span>🍎 애플</span><b class="up">▲ 2.1%</b></div><div class="r"><span>🚢 카니발</span><b class="down">▼ 3.4%</b></div>
     <div class="r"><span>📦 아마존</span><b class="up">▲ 0.8%</b></div><div class="r"><span>✈️ 항공</span><b class="down">▼ 1.2%</b></div>
     <div class="bb"><span class="b1">사기</span><span class="b2">팔기</span></div><div class="demo">예시 화면</div></div>`;
+  // 가게 정면 그림 (피자 가게)
+  const storefront = (dim = false) => `<svg class="front${dim ? " dim" : ""}" viewBox="0 0 200 128" aria-hidden="true">
+    <path class="wall" d="M28 42h144v80H28z"/><path class="roof" d="M34 14h132l12 28H22z"/>
+    ${Array.from({ length: 6 }, (_, i) => `<path class="${i % 2 ? "aw2" : "aw1"}" d="M${22 + i * 26} 42h26v7a13 11 0 0 1-26 0z"/>`).join("")}
+    <rect class="glass" x="40" y="68" width="62" height="40" rx="3"/><path class="line" d="M71 68v40"/>
+    <rect class="door" x="118" y="68" width="38" height="54" rx="3"/><circle class="knob" cx="148" cy="97" r="2.200"/>
+    <circle class="sign" cx="100" cy="28" r="11"/><path class="mark" d="M93.500 24q6.500-3.500 13 0L100 36z"/>
+    <path class="ground" d="M8 122h184"/></svg>`;
+  const medal = (e, cls = "") => `<span class="medal ${cls}">${e}</span>`;
   const SCENES = {
-    shop: () => `<div class="awn"></div><div class="s-big bob">🍕</div>${people(["🧑", "👩", "👦", "👧"])}<div class="s-sign">라우 피자 가게</div>`,
+    shop: () => `${storefront()}${people(["🧑", "👩", "👦", "👧"])}<div class="s-sign">동네 피자 가게</div>`,
     split: () => `${pizzaSvg()}<div class="s-label">이 한 조각 = 주식 1주</div>`,
-    owner: () => `<div class="s-big">🧒</div><div class="drop" style="--d:.3s;top:42%;left:60%">🍕</div><div class="drop" style="--d:.9s;top:8%;left:41%">👑</div><div class="s-sign">나도 작은 주인!</div>`,
-    grow: () => `<div class="awn"></div><div class="s-big bob">🍕</div>${people(["🧑", "👩", "👦", "👧", "👨", "👵"])}<div class="s-price"><s>조각 1,000원</s><b class="up">▲ 1,500원</b></div>`,
-    shrink: () => `<div class="awn"></div><div class="s-big" style="filter:grayscale(.5)">🍕</div>${people(["🧑", "👩", "👦"], true)}<div class="s-price"><s>조각 1,000원</s><b class="down">▼ 700원</b></div>`,
+    owner: () => `<div class="crest">${medal("🧒", "xl")}${medal("👑", "sat top")}${medal("🍕", "sat side")}</div><div class="s-sign">나도 작은 주인!</div>`,
+    grow: () => `${storefront()}${people(["🧑", "👩", "👦", "👧", "👨", "👵"])}<div class="s-price"><s>조각 1,000원</s><b class="up">▲ 1,500원</b></div>`,
+    shrink: () => `${storefront(true)}${people(["🧑", "👩", "👦"], true)}<div class="s-price"><s>조각 1,000원</s><b class="down">▼ 700원</b></div>`,
     crowdUp: () => `${chart(true)}${people(["🙋", "🙋‍♀️", "🙋‍♂️", "🙋", "🙋‍♀️"])}<div class="s-sign">"나도 살래요!"</div>`,
     crowdDown: () => `${chart(false)}${people(["🙅", "🙅‍♀️", "🙅‍♂️", "🙅"], true)}<div class="s-sign">"난 팔래요!"</div>`,
-    news: () => `<div class="s-big bob">📰</div><div class="think"><span style="--d:.6s">😨</span><span style="--d:1.1s">😍</span><span style="--d:1.6s">🤔</span></div><div class="s-sign">뉴스 → 마음 → 값</div>`,
-    nobody: () => `<div style="width:42%">${ART.owl("worried")}</div><div class="think"><span style="--d:.4s">❓</span><span style="--d:.8s">❓</span></div><div class="s-sign">내일은 아무도 몰라요</div>`,
+    news: () => `<div class="flow">${medal("📰", "lg")}<div class="think">${["😨", "😍", "🤔"].map((e, i) => `<span class="medal" style="--d:${0.6 + i * 0.5}s">${e}</span>`).join("")}</div></div><div class="s-sign">뉴스 → 마음 → 값</div>`,
+    nobody: () => `<div class="tomorrow"><small>내일의 값</small><b>?</b><i></i></div><div class="s-sign">내일은 아무도 몰라요</div>`,
     phone: () => phone(),
     colors: () => phone("hl"),
     buttons: () => phone("btn"),
-    coins: () => `<div class="coinrow">${Array.from({ length: 10 }, (_, i) => `<span style="--i:${i}">🪙</span>`).join("")}</div><div class="s-sign">동전 1개 = 10만 원</div>`,
-    machine: () => `<div class="s-big spin">🕰️</div><div class="yr">2020</div>`,
+    coins: () => `<div class="coinrow">${Array.from({ length: 10 }, (_, i) => `<span style="--i:${i}"></span>`).join("")}</div><div class="s-sign">동전 1개 = 10만 원</div>`,
+    machine: () => `<div class="dial">${Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join("")}<b class="h1"></b><b class="h2"></b></div><div class="yr">2020</div>`,
   };
 
   // ---------- 투자 학교 장면 도우미 (모두 '장면을 그리는 함수'를 돌려줘요) ----------
-  const pop = (items, sign = "") => Object.assign(() => `<div class="poprow ${items.length > 4 ? "many" : ""}">${items.map((x, i) => `<span style="--d:${0.2 + i * 0.45}s">${x}</span>`).join("")}</div>${sign ? `<div class="s-sign">${sign}</div>` : ""}`, { pic: items });
+  const LINK = new Set(["➡️", "⬅️", "➕", "❌", "🆚"]);
+  const pop = (items, sign = "") => Object.assign(() => `<div class="poprow" style="--w:${items.reduce((a, x) => a + (LINK.has(x) ? .85 : 2.25), 0).toFixed(2)}">${items.map((x, i) => `<span class="${LINK.has(x) ? "link" : "node"}" style="--d:${0.2 + i * 0.45}s">${x}</span>`).join("")}</div>${sign ? `<div class="s-sign">${sign}</div>` : ""}`, { pic: items });
   const bill = (title, rows, tot) => () => `<div class="bill"><h3>${title}</h3>${rows.map(([a, b, c = ""], i) => `<div class="r" style="--d:${0.3 + i * 0.7}s"><span>${a}</span><b class="${c}">${b}</b></div>`).join("")}${tot ? `<div class="r tot" style="--d:${0.6 + rows.length * 0.7}s"><span>${tot[0]}</span><b class="${tot[2] || ""}">${tot[1]}</b></div>` : ""}</div>`;
   // 재무상태표: 가진 것 = 빌린 돈 + 내 돈
   const bs = (warn) => () => `<div class="bs ${warn ? "warn" : ""}"><div class="col"><i class="blk a" style="--h:100%;--d:.2s">🏪<br>가진 것</i><small>가게·오븐·돈</small></div><b class="eq">=</b><div class="col"><i class="blk d" style="--h:${warn ? 68 : 35}%;--d:.9s">🏦 빌린 돈</i><i class="blk e" style="--h:${warn ? 32 : 65}%;--d:1.4s">😊 내 돈</i><small>빌린 돈 + 내 돈</small></div></div>`;
@@ -169,7 +186,7 @@
   const dca = (() => { let sh = 0; for (let m = 1; m <= 12; m++) sh += 1 / px("SPY", near(`2020-${String(m).padStart(2, "0")}-01`)); return { lump: 12 * ratio("SPY", START, END), month: sh * px("SPY", END) }; })();
   const exch = (a, b, sign = "") => () => `<div class="exch"><span>${a}</span><b>⇄</b><span>${b}</span></div>${sign ? `<div class="s-sign">${sign}</div>` : ""}`;
 
-  // ---------- 그림 영상: 처음 3편 + 라우의 투자 학교 ----------
+  // ---------- 그림 영상: 처음 3편 + 투자 학교 ----------
   // quiz: { q, a: 정답, no: [오답...], why } — 혼자 볼 때 영상 끝에 한 문제
   const BASIC = 3;
   const GUIDES = [
@@ -184,7 +201,7 @@
       ["crowdUp", "이 조각을 갖고 싶은 사람이 많아지면, 값이 올라가요."],
       ["crowdDown", "팔고 싶은 사람이 많아지면, 값이 내려가요."],
       ["news", "사람들은 뉴스를 듣고 마음이 바뀌어요. 마음이 바뀌면 값도 바뀌어요."],
-      ["nobody", "그래서 내일 값이 어떻게 될지는 아무도 몰라요. 라우도 몰라요!"],
+      ["nobody", "그래서 내일 값이 어떻게 될지는 아무도 몰라요. 어른들도 몰라요!"],
     ] },
     { id: "g3", e: "📱", title: "어른들은 이렇게 사요", quiz: { q: "증권 앱에서 빨간 ▲는 무슨 뜻일까?", a: "값이 올랐어요", no: ["값이 내렸어요", "가게가 쉬어요"], why: "빨강 ▲는 올랐어요, 파랑 ▼는 내렸어요." }, scenes: [
       ["phone", "어른들은 스마트폰의 '증권 앱'으로 주식을 사고팔아요."],
@@ -193,9 +210,9 @@
       ["coins", "꼬마 탐험가는 동전 10개로 연습해요. 동전 하나는 10만 원이에요."],
       ["machine", "자, 이제 타임머신을 타고 2020년으로 가서, 진짜 값으로 연습해 봐요!"],
     ] },
-    // ----- 라우의 투자 학교 -----
+    // ----- 투자 학교 -----
     { id: "g4", e: "🍋", title: "가게는 어떻게 돈을 벌까?", quiz: { q: "판 돈이 10,000원, 쓴 돈이 7,000원이면 이익은?", a: "3,000원", no: ["17,000원", "7,000원"], why: "판 돈에서 쓴 돈을 빼면 이익이에요. 10,000 − 7,000 = 3,000원!" }, scenes: [
-      [pop(["🍋", "🥤", "🦉"], "라우 레모네이드"), "라우가 레모네이드 가게를 열었어요. 한 컵에 천 원에 팔아요."],
+      [pop(["🍋", "🥤", "🏪"], "작은 레모네이드 가게"), "작은 레모네이드 가게가 문을 열었어요. 한 컵에 천 원에 팔아요."],
       [bill("오늘 판 돈", [["🥤 컵 10개 팔았어요", "+10,000원", "up"]], ["🛒 매출", "10,000원"]), "오늘 10컵을 팔아서 만 원을 받았어요. 이렇게 물건을 팔아서 받은 돈을 '매출'이라고 해요."],
       [bill("오늘 쓴 돈", [["🍋 레몬", "−3,000원", "down"], ["🍬 설탕·컵", "−2,000원", "down"], ["🧑‍🍳 도와준 친구", "−1,000원", "down"]], ["💸 비용", "6,000원"]), "그런데 레몬이랑 설탕이랑 컵을 사느라 돈을 썼어요. 장사하느라 쓴 돈은 '비용'이라고 해요."],
       [bill("남은 돈", [["🛒 매출", "10,000원"], ["💸 비용", "−6,000원", "down"]], ["😊 이익", "4,000원", "up"]), "판 돈에서 쓴 돈을 빼고 남은 돈, 이게 바로 '이익'이에요. 오늘 이익은 4천 원!"],
@@ -254,7 +271,7 @@
       [pop(["🌱", "⏳", "🌳"], "오래 기다리기"), "좋은 회사는 나무처럼 천천히 자라요. 하루하루 값에 마음 졸이지 말고 오래 기다리는 게 중요해요."],
       [pop(["🔍", "🏪", "💡"], "내가 아는 회사"), "무엇을 파는지 내가 설명할 수 있는 회사를 골라요. 모르는 회사는 사지 않아요."],
       [pop(["🙅", "💳", "❌"], "빌린 돈으로 하지 않기"), "빌린 돈으로 투자하지 않아요. 없어져도 괜찮은 돈으로만 해요."],
-      [pop(["👨‍👩‍👧", "🤝", "🦉"], "엄마·아빠와 함께"), "진짜 투자는 꼭 엄마 아빠랑 같이 정해요. 라우랑 약속!"],
+      [pop(["👨‍👩‍👧", "🤝", "🛡️"], "엄마·아빠와 함께"), "진짜 투자는 꼭 엄마 아빠랑 같이 정해요. 우리 약속!"],
     ] },
     // ----- 어른도 잘 모르는 투자 비밀 -----
     { id: "g12", e: "🤝", title: "주문은 어떻게 될까?", quiz: { q: "내가 정한 값에만 사는 주문은?", a: "🎯 지정가", no: ["🏃 시장가", "🎲 아무거나 주문"], why: "지정가는 내가 정한 값이 될 때까지 기다려요." }, scenes: [
@@ -517,13 +534,13 @@
     const m = mode(), grown = m === "full", n = nextStep(), going = tripGoing(), started = S.stop > 0 || S.step > 1;
     const stars = GUIDES.filter((g) => L[g.id] === "quiz").length;
     $("#main").innerHTML = `
-      <div class="hero">${ART.owl("happy")}<p class="eyebrow">RAUMSTOCK JUNIOR</p><h1>꼬마 탐험가</h1><p>부엉이 라우와 타임머신 타고<br>진짜 주식 여행을 떠나요</p></div>
+      <div class="hero">${ART.guide("happy")}<p class="eyebrow">RAUMSTOCK JUNIOR</p><h1>꼬마 탐험가</h1><p>타임머신을 타고 2020년으로,<br>진짜 기록으로 떠나는 주식 여행</p></div>
       <div class="menu">${n ? nextButton(n) : `<div class="card"><h2>🌳 모두 한 번씩 해 봤어요</h2><p>아래에서 다시 보고 싶은 것을 골라요.</p></div>`}</div>
       <p class="modehint">${n ? "이것만 눌러도 차례대로 가요. " : ""}다른 건 아래에서 골라요.</p>
       ${fold("basic", "play", "처음 3편", count(0, BASIC), tiles(0, BASIC))}
       ${fold("trip", "trip", "2020년 여행", going ? `${STOPS[S.stop].title}까지 왔어요` : L.trip || tripEnded() ? "다녀왔어요 ✅" : "동전 10개 · 가게 5곳",
         `<div class="menu"><button class="big go" data-act="trip">${badge("trip")}<div>${going ? "여행 이어 하기" : tripEnded() ? "여행 결과 다시 보기" : "2020년 여행 떠나기"}</div></button>${started ? `<button class="big" data-act="restart">${badge("again")}<div>여행 처음부터<small>동전 10개로 다시 시작</small></div></button>` : ""}</div>`)}
-      ${fold("school", "school", "라우의 투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">이익 · 재무제표 · 차트 · 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
+      ${fold("school", "school", "투자 학교", `${count(BASIC, SCHOOL)} · ⭐ 퀴즈 ${stars}/${GUIDES.length}`, `<p class="foldnote">이익 · 재무제표 · 차트 · 시가총액 · 금리 · 환율 · 물가 · 투자 습관. 한 편씩 보고 퀴즈를 풀어요.</p>${tiles(BASIC, SCHOOL)}`)}
       ${fold("labs", "lab", `겪어 보기 · ${grown ? "어른용" : "아이용"}`, "진짜 기록으로 한 걸음씩", `
         <div class="modes" role="group" aria-label="누가 볼까요?">
           <button data-act="mode" data-m="easy" class="${grown ? "" : "on"}" aria-pressed="${!grown}">아이가 볼래요</button>
@@ -533,8 +550,8 @@
         ${LAB.buttons(m)}`)}
       ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
       <div class="menu"><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
-      <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말 · 누르면 라우가 읽어 줘요</small></div></button></div>
-      <p class="note">${SP.supported ? "🔊 소리를 켜면 라우가 읽어 줘요." : "이 브라우저는 소리 읽기를 지원하지 않아요. 엄마·아빠가 읽어 주세요."}<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
+      <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말 · 누르면 소리로 읽어 줘요</small></div></button></div>
+      <p class="note">${SP.supported ? "🔊 소리를 켜면 글을 읽어 줘요." : "이 브라우저는 소리 읽기를 지원하지 않아요. 엄마·아빠가 읽어 주세요."}<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
   }
 
   function renderWords() {
@@ -555,7 +572,7 @@
   function bubble(html, m = "ok", talk = false) {
     const box = $("#bubble .in");
     if (!html) { box.innerHTML = ""; return; }
-    box.innerHTML = `<div class="bub">${ART.owl(m).replace('class="art owl', `class="art owl${talk ? " talk" : ""}`)}<div class="say">${html}</div></div>`;
+    box.innerHTML = `<div class="bub"><div class="say"><div class="who${talk ? " talk" : ""}"><i></i><i></i><i></i><i></i><span>라움스톡 안내</span></div>${html}</div></div>`;
   }
 
   // ---------- 여행 진행 ----------
@@ -753,7 +770,7 @@
       <div class="card"><h2>🎓 오늘 배운 진짜 투자 말</h2><ul>
         <li><b>주식</b> = 회사의 작은 조각</li><li><b>사기·팔기</b> = 매수·매도 (증권 앱 버튼 이름)</li>
         <li><b class="up">빨강 ▲</b> 올랐어요 · <b class="down">파랑 ▼</b> 내렸어요</li><li>뉴스 → 사람들 마음 → 값</li></ul>
-        <button class="big" data-act="school" style="margin-top:8px"><span>🏫</span><div>라우의 투자 학교에서 더 배우기<small>이익 · 재무제표 · 차트 · 금리 · 환율 · 물가 · 투자 습관</small></div></button>
+        <button class="big" data-act="school" style="margin-top:8px"><span>🏫</span><div>투자 학교에서 더 배우기<small>이익 · 재무제표 · 차트 · 금리 · 환율 · 물가 · 투자 습관</small></div></button>
         <button class="big" data-act="words" style="margin-top:8px"><span>📖</span><div>투자 말 사전<small>${WORDS.length}개 낱말</small></div></button>
         <a class="big main" href="index.html"><span>📱</span><div>다음 단계: 진짜 증권 앱처럼 해 보기<small>스토리 모드 · 엄마·아빠랑 같이 (형·누나용)</small></div></a>
         <p class="muted" style="font-size:.85rem;margin:10px 0 0">실제 주식 계좌는 어린이 혼자 만들 수 없고, 부모님이 함께 만들어야 해요. 실제 투자는 꼭 어른과 함께 정해요.</p></div>
@@ -770,6 +787,7 @@
     const g = GUIDES[gi];
     TH = { gi, si: L.at?.id === g.id && L.at.si < g.scenes.length ? L.at.si : 0, paused: false };
     $("#theater").hidden = false;
+    preload(g);
     playScene();
   }
   function closeGuide() { cancelTalk(); TH = null; $("#theater").hidden = true; $("#theater").innerHTML = ""; }
@@ -780,10 +798,10 @@
     else if (L.at?.id === g.id) { delete L.at; saveL(); }
     const [key, line] = g.scenes[TH.si];
     const art = typeof key === "function" ? key() : SCENES[key]();
-    const img = IMGS.has(`${g.id}-${TH.si + 1}`) ? `<img src="img/kid/${g.id}-${TH.si + 1}.webp" alt="" style="--ox:${[30, 70, 50][TH.si % 3]}%;--oy:${[40, 60, 50][TH.si % 3]}%" onload="this.parentNode.classList.add('has-img')">` : "";
+    const img = IMGS.has(`${g.id}-${TH.si + 1}`) ? `<img src="${imgSrc(g, TH.si)}" alt="" style="--ox:${[30, 70, 50][TH.si % 3]}%;--oy:${[40, 60, 50][TH.si % 3]}%" onload="this.parentNode.classList.remove('loading')" onerror="this.parentNode.classList.remove('has-img','loading');this.remove()">` : "";
     th.innerHTML = `
       <div class="th-top"><b>📺 ${TH.gi + 1}편 · ${g.title}</b><button class="iconbtn" data-act="thclose" aria-label="닫기">✕</button></div>
-      <div class="th-stage"><div class="scene">${art}</div>${img}</div>
+      <div class="th-stage${img ? " has-img loading" : ""}"><div class="scene">${art}</div>${img}</div>
       <div class="th-cap">${line}</div>
       <div class="th-dots">${g.scenes.map((_, i) => `<i class="${i === TH.si ? "on" : ""}"></i>`).join("")}</div>
       <div class="th-ctl"><button class="iconbtn" data-act="thprev" aria-label="이전" ${TH.si ? "" : "disabled"}>⏮</button><button class="iconbtn" data-act="thpause" aria-label="${TH.paused ? "재생" : "멈춤"}">${TH.paused ? "▶" : "⏸"}</button><button class="iconbtn" data-act="thnext" aria-label="다음">⏭</button></div>`;
@@ -799,7 +817,7 @@
     const n = nextStep();
     $("#theater").innerHTML = `<div class="th-top"><b>📺 ${g + 1}편 끝!</b><button class="iconbtn" data-act="thclose" aria-label="닫기">✕</button></div>
       <div style="display:grid;place-items:center"><div class="th-end">
-        <div style="width:120px;margin:0 auto">${ART.owl("proud")}</div>
+        <div style="width:120px;margin:0 auto">${ART.guide("proud")}</div>
         ${n ? nextButton(n) : ""}
         <button class="big" data-act="guide" data-i="${g}"><span>🔁</span><div>다시 보기</div></button>
         <button class="big" data-act="thclose"><span>🏠</span><div>그만 보고 돌아가기</div></button></div></div>`;
@@ -815,7 +833,7 @@
       const p = TH.quiz.picked, done = p >= 0, right = done && opts[p].ok;
       $("#theater").innerHTML = `<div class="th-top"><b>❓ ${TH.gi + 1}편 퀴즈</b><button class="iconbtn" data-act="thclose" aria-label="닫기">✕</button></div>
         <div style="display:grid;place-items:center"><div class="quiz">
-          <div style="width:110px;margin:0 auto">${ART.owl(done ? (right ? "proud" : "worried") : "ok")}</div>
+          <div style="width:110px;margin:0 auto">${ART.guide(done ? (right ? "proud" : "worried") : "ok")}</div>
           <h2>${q.q}</h2>
           ${opts.map((o, i) => `<button class="opt ${done && o.ok ? "ok" : ""} ${done && i === p && !o.ok ? "no" : ""}" data-act="quiz" data-i="${i}" ${done ? "disabled" : ""}>${o.t}</button>`).join("")}
           ${done ? `<div class="res">${right ? "⭐ 정답!" : `아쉬워요! 정답은 <b>${q.a}</b>`}<br>${q.why}</div><button class="big main" data-act="quizok"><span>▶️</span><div>다음</div></button>` : ""}
