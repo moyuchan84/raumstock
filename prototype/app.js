@@ -35,7 +35,7 @@
     { sym: "XOM", cat: "stock", name: "엑슨모빌", icon: "🛢️", what: "석유를 캐고 파는 큰 회사" },
     { sym: "SPY", cat: "etf", name: "미국 대표 500 바구니", icon: "🧺", what: "미국 큰 회사 500곳을 모두 담은 바구니 (S&P500)", inside: "500개 회사가 들어 있지만 애플·마이크로소프트·아마존처럼 큰 회사일수록 더 많이 담겨 있어요." },
     { sym: "QQQ", cat: "etf", name: "기술 회사 100 바구니", icon: "💻", what: "애플·아마존 같은 기술 회사 100곳 (나스닥100)", inside: "기술 회사에 몰려 있어서 500 바구니보다 더 크게 오르내려요. 바구니여도 한쪽에 쏠리면 분산 효과가 작아져요." },
-    { sym: "EWY", cat: "etf", name: "한국 대표 바구니", icon: "🇰🇷", what: "삼성전자 같은 한국 큰 회사들 (달러로 거래)", inside: "삼성전자가 가장 큰 부분을 차지해요. 달러로 거래돼서 원·달러 환율도 함께 영향을 줘요." },
+    { sym: "EWY", cat: "etf", name: "한국 대표 바구니", icon: "🌏", what: "삼성전자 같은 한국 큰 회사들 (달러로 거래)", inside: "삼성전자가 가장 큰 부분을 차지해요. 달러로 거래돼서 원·달러 환율도 함께 영향을 줘요." },
     { sym: "XLE", cat: "etf", name: "에너지 회사 바구니", icon: "⚡", what: "석유·가스 회사들만 모은 바구니", inside: "엑슨모빌·셰브런 같은 큰 석유 회사가 큰 부분을 차지해요. 석유값과 함께 움직여요." },
     { sym: "TLT", cat: "bond", name: "미국 국채 20년+", icon: "🏛️", what: "20년 넘게 빌려주는 약속. 금리에 아주 민감해요", inside: "금리가 1%p 움직이면 값이 반대로 약 17% 움직여요(듀레이션 약 17). 오래 빌려줄수록 시소가 커요." },
     { sym: "SHY", cat: "bond", name: "미국 국채 1~3년", icon: "🏦", what: "짧게 빌려주는 약속. 값이 거의 안 흔들려요", inside: "금리가 1%p 움직여도 값은 약 2%만 움직여요. 현금처럼 기다리는 자리로 써요." },
@@ -137,11 +137,11 @@
   };
 
   function mood(vix) {
-    if (vix < 15) return { face: "😊", owl: "happy", word: "평온해요", note: "사람들이 마음을 놓고 있어요" };
-    if (vix < 20) return { face: "🙂", owl: "ok", word: "괜찮아요", note: "조금 조심하는 정도예요" };
-    if (vix < 30) return { face: "😟", owl: "worried", word: "불안해요", note: "걱정하는 사람이 늘었어요" };
-    if (vix < 45) return { face: "😨", owl: "scared", word: "무서워요", note: "많은 사람이 겁을 먹었어요" };
-    return { face: "😱", owl: "scared", word: "공포!", note: "모두가 한꺼번에 팔려고 해요" };
+    if (vix < 15) return { face: "😊", mark: "happy", word: "평온해요", note: "사람들이 마음을 놓고 있어요" };
+    if (vix < 20) return { face: "🙂", mark: "ok", word: "괜찮아요", note: "조금 조심하는 정도예요" };
+    if (vix < 30) return { face: "😟", mark: "worried", word: "불안해요", note: "걱정하는 사람이 늘었어요" };
+    if (vix < 45) return { face: "😨", mark: "scared", word: "무서워요", note: "많은 사람이 겁을 먹었어요" };
+    return { face: "😱", mark: "scared", word: "공포!", note: "모두가 한꺼번에 팔려고 해요" };
   }
 
   // ---------- 실험실 계산 (실제 주간 값, 미래는 보지 않음) ----------
@@ -284,20 +284,20 @@
     $("#progressBar").style.width = `${(t / LAST) * 100}%`;
     $("#nextBtn").textContent = t >= LAST ? "탐험 결과 보기" : "다음 주로 ▶";
 
-    // 탐험 지도 (3D 열기구 + 계절)
+    // 탐험 지도 (시장 기분 + 계절)
     const m = mood(ind.vix);
     $("#seasonInfo").innerHTML = `
       <div class="wheel-wrap">${ART.seasonWheel(sea.id)}</div>
       <div class="season-text">
-        <p class="eyebrow">라우가 보는 지금 계절</p>
+        <p class="eyebrow">지금 시장의 계절</p>
         <h2>${SE.icon} ${SE.name} <small>${SE.tag}</small></h2>
         <p class="s-rule">${SE.rule}</p>
         <p>${sea.why}</p>
         <p class="small">이 계절에 강한 편: <b>${SE.good}</b></p>
         <button class="btn-soft tiny" data-lesson="season">4계절 배우기</button>
       </div>`;
-    $("#owlSpot").innerHTML = ART.owl(m.owl);
-    mount3D(sea.id);
+    $("#sceneMark").innerHTML = ART.guide(m.mark);
+    $("#sceneWord").textContent = `시장 기분 · ${m.word}`;
 
     // 경제 날씨
     const tile = (label, value, delta, note, invert = false) => {
@@ -421,18 +421,6 @@
     "우리 가족 돈을 주식·저금·비상금으로 나눈다면 몇 대 몇이 좋을까?",
   ];
 
-  // ---------- 3D ----------
-  let mounted = false;
-  function mount3D(season) {
-    if (!window.RAUM_3D) return;
-    if (!mounted) {
-      window.RAUM_3D.mount($("#scene"));
-      mounted = true;
-    }
-    window.RAUM_3D.setSeason(season);
-  }
-  window.addEventListener("raum3d-ready", () => mount3D(seasonAt(st.turn).id));
-
   // ---------- 종목 상세 ----------
   let sheetSym = null, qty = 1, predDraft = null, finOpen = false;
   function openSheet(sym) {
@@ -462,7 +450,7 @@
         <div><span>${p.op != null ? "영업이익률" : "순이익률"}</span><b>${(margin * 100).toFixed(1)}%</b><small>1,000원 팔면 약 ${fmt(margin * 1000)}원 남겨요</small></div>
         <div><span>부채비율</span><b class="${debt == null || debt > 2 ? "down" : ""}">${debt == null ? "자본잠식" : Math.round(debt * 100) + "%"}</b><small>${debt == null ? "빚이 가진 것보다 많아요" : debt > 2 ? "빚이 많은 편" : debt > 1 ? "보통" : "빚이 적은 편"}</small></div>
       </div>
-      <p class="fin-note"><span class="mini-owl">${ART.owl("ok")}</span>${f.note}</p>
+      <p class="fin-note"><span class="mini-mark">${ART.guide("ok")}</span>${f.note}</p>
       <p class="small">생각해 봐요: 손님이 갑자기 끊기면 이 회사는 얼마나 버틸 수 있을까?</p>
       <p class="small">작년(${f.fy}) 미국 증권거래위원회(SEC)에 낸 연간 보고서(10-K) 숫자 · 1달러=${fmt(D.usdKrw)}원 · <button class="linkbtn" data-lesson="fin">성적표 읽는 법</button></p>
     </details>`;
@@ -624,10 +612,10 @@
     const why = newsAt(t).filter((n) => n.why);
     const d = after - before;
     const seaBefore = seasonAt(t), seaNow = seasonAt(st.turn);
-    const owlMood = call ? "scared" : d / Math.max(before, 1) > 0.01 ? "happy" : d / Math.max(before, 1) < -0.03 ? "worried" : "ok";
+    const markMood = call ? "scared" : d / Math.max(before, 1) > 0.01 ? "happy" : d / Math.max(before, 1) < -0.03 ? "worried" : "ok";
 
     $("#resultBody").innerHTML = `
-      <div class="res-head"><span class="res-owl">${ART.owl(owlMood)}</span><div>
+      <div class="res-head"><span class="res-mark">${ART.guide(markMood)}</span><div>
       <p class="eyebrow">${monthLabel(st.turn)} 결과</p>
       <h2 class="${dirCls(d)}">${d === 0 ? "내 돈은 그대로예요" : `내 돈이 ${fmt(Math.abs(d))}원 ${d > 0 ? "늘었어요" : "줄었어요"}`}</h2>
       <p class="small">${fmt(before)}원 → <b>${fmt(after)}원</b> ${Object.keys(st.pos).length || call ? "" : "(모두 현금이라 그대로예요)"}</p></div></div>
@@ -669,7 +657,7 @@
   let pendingUnlock = null;
   function showUnlock(lv) {
     const cs = CATS.filter((c) => c.lv === lv && !c.locked);
-    $("#unlockBody").innerHTML = `<div class="res-head"><span class="res-owl">${ART.owl("proud")}</span><div><p class="eyebrow">Lv.${lv} 달성!</p><h2>새 상품이 열렸어요</h2></div></div>
+    $("#unlockBody").innerHTML = `<div class="res-head"><span class="res-mark">${ART.guide("proud")}</span><div><p class="eyebrow">Lv.${lv} 달성!</p><h2>새 상품이 열렸어요</h2></div></div>
       ${cs.map((c) => `<div class="unlock-card"><h3>${c.name}</h3><p>${c.desc}</p></div>`).join("")}
       ${lv === 3 ? `<p class="tip">이제 <b>내 지갑 → 목표 나눠 담기</b>에서 60/40, 사계절 같은 비율로 한 번에 나눠 담을 수 있어요.</p>` : ""}
       <button class="btn" data-close data-gotab="${cs[0].id}">구경하러 가기</button>`;
@@ -730,8 +718,8 @@
     if (!L) {
       const doneN = LESSONS.filter((x) => st.learned[x.id]).length;
       $("#learnBody").innerHTML = `
-        <header class="s-head"><span class="s-icon">${ART.owl("proud")}</span>
-          <div><p class="eyebrow">라우의 투자 학교</p><h2>📚 배우기</h2><p class="s-what">퀴즈를 처음 맞히면 2점! (${doneN}/${LESSONS.length} 완료)</p></div>
+        <header class="s-head"><span class="s-icon">${ART.guide("proud")}</span>
+          <div><p class="eyebrow">투자 학교</p><h2>📚 배우기</h2><p class="s-what">퀴즈를 처음 맞히면 2점! (${doneN}/${LESSONS.length} 완료)</p></div>
           <button class="x" data-close aria-label="닫기">✕</button></header>
         <div class="lessons">${LESSONS.map((x) => `<button class="lesson-card ${st.learned[x.id] ? "done" : ""}" data-lesson="${x.id}"><span class="art-plate">${ART.lessons[x.art]()}</span><b>${x.title}</b>${st.learned[x.id] ? `<small>✅ 완료</small>` : `<small>+2점</small>`}</button>`).join("")}</div>`;
       return;
@@ -795,7 +783,7 @@
     const filled = series.map((v, i) => v ?? series.slice(0, i).reverse().find((x) => x != null) ?? st.seed);
     const W = (v) => v * 1e9 * D.usdKrw;
     $("#finalBody").innerHTML = `
-      <div class="res-head"><span class="res-owl">${ART.owl("proud")}</span><div><p class="eyebrow">탐험 끝!</p><h2>${S.reveal.headline}</h2></div></div>
+      <div class="res-head"><span class="res-mark">${ART.guide("proud")}</span><div><p class="eyebrow">탐험 끝!</p><h2>${S.reveal.headline}</h2></div></div>
       <p>${S.reveal.body}</p>
       <div class="final-nums">
         <div><span>내 결과 (씨앗돈 ${fmtBig(st.seed)})</span><b class="${dirCls(r)}">${pct(r)}</b><small>${fmt(fin)}원</small></div>
@@ -826,7 +814,7 @@
 
   // ---------- 시작 화면 ----------
   function showIntro() {
-    $("#introArt").innerHTML = `<span class="intro-owl">${ART.owl("happy")}</span><span class="intro-balloon">${ART.balloon()}</span>`;
+    $("#introArt").innerHTML = ART.guide("happy");
     const seedIn = document.querySelector(`input[name="seed"][value="${st.seed}"]`);
     if (seedIn) seedIn.checked = true;
     $("#marginChk").checked = !!st.margin;
