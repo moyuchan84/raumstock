@@ -160,10 +160,10 @@ b, .tnum, dd, output, input { font-variant-numeric: tabular-nums; }
 /* 큰 설명창: 머리줄과 '다음' 버튼은 고정하고 본문만 스크롤. 접으면 뒤 화면이 보여요 */
 .coach.full { animation: rise .25s ease-out; display: flex; flex-direction: column; max-height: 56dvh; overflow: hidden; }
 .coach.full > .c-head, .coach.full > .c-act { flex: none; }
-.coach.full > .c-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.coach.full > .c-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: auto; }
 .coach.full .cover { max-height: 20dvh; }
 .coach.full.folded > .c-body { display: none; }
-.coach.mini { overscroll-behavior: contain; }
+.coach.mini { overscroll-behavior: auto; }
 @keyframes rise { from { transform: translateY(12px); opacity: 0; } }
 .seeds { display: grid; gap: 8px; }
 .seed { display: grid; gap: 2px; text-align: left; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; } .seed small { color: var(--muted); font-size: .8rem; }
