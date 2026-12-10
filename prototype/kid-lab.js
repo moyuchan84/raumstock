@@ -119,7 +119,7 @@ window.RAUM_KID_LAB = ({ $, c1, say, done, seen, show, exit, mode }) => {
       ${a ? card(`<h2>${a.q}</h2><div class="opts">${a.opts.map((o, i) => `<button data-act="labpick" data-i="${i}" class="${p === i ? "on" : ""}" aria-pressed="${p === i}">${o}</button>`).join("")}</div>${p === undefined ? "" : `<p class="reply">${a.reply(p)}</p>`}`) : ""}
       <div class="lnav">
         <button class="pill ghost" data-act="${cur.i ? "labprev" : "home"}">◀ ${cur.i ? "이전" : "처음 화면"}</button>
-        <button class="iconbtn" data-act="labsay" aria-label="읽어 주기">🔊</button>
+        ${window.RAUM_SPEAK.supported ? `<button class="iconbtn" data-act="labsay" aria-label="읽어 주기">🔊</button>` : ""}
         ${last ? `<button class="pill" data-act="labend" ${waiting ? "disabled" : ""}>마치기 ✔</button>` : `<button class="pill" data-act="labnext" ${waiting ? "disabled" : ""}>다음 ▶</button>`}
       </div>
       ${last && cur.m === "easy" ? `<button class="pill ghost lhome" data-act="labopen" data-i="${cur.lab}" data-m="full">👨‍👩‍👧 어른과 더 자세히 보기</button>` : ""}
@@ -143,7 +143,7 @@ window.RAUM_KID_LAB = ({ $, c1, say, done, seen, show, exit, mode }) => {
     const s = spot(lab, m);
     return s && s.i > 0 ? { lab, e: LABS[lab].e, title: meta(lab, m).title, i: s.i, n: PAGES[m][id].length } : null;
   }
-  const firstUnseen = (m = mode()) => { const lab = LABS.findIndex((l, i) => !seen(keyOf(i, m))); return lab < 0 ? null : { lab, e: LABS[lab].e, title: meta(lab, m).title }; };
+  const unseen = (lab, m = mode()) => (seen(keyOf(lab, m)) ? null : { lab, e: LABS[lab].e, title: meta(lab, m).title });
 
   // 조작한 뒤 같은 화면을 다시 그림 (누른 버튼에 초점 유지)
   function redraw(sel) {
@@ -179,5 +179,5 @@ window.RAUM_KID_LAB = ({ $, c1, say, done, seen, show, exit, mode }) => {
     }
   }
 
-  return { buttons, render, act, open, pending, firstUnseen, count: LABS.length, pages: PAGES };
+  return { buttons, render, act, open, pending, unseen, count: LABS.length, pages: PAGES };
 };

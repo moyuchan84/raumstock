@@ -65,8 +65,8 @@
     let fired = false;
     const fin = () => { if (fired || my !== tok) return; fired = true; setTimeout(() => my === tok && done?.(), wait); };
     const plain = [].concat(text).map(SP.plain).join(" ");
-    // 소리가 꺼졌거나 onend가 안 오는 브라우저를 위한 대비 시간
-    let timer = setTimeout(fin, SP.on && SP.supported ? 2500 + plain.length * 160 : 1600 + plain.length * 75);
+    // 소리가 없을 때는 아이가 글을 읽을 시간, 있을 때는 onend가 안 오는 브라우저를 위한 대비 시간
+    let timer = setTimeout(fin, SP.on && SP.supported && SP.has(text) ? 2500 + plain.length * 160 : 2000 + plain.length * 150);
     SP.say(text, {
       // 음성 파일은 길이를 아니까, 말이 끝나기 전에 넘어가지 않게 대비 시간을 다시 잡아요
       onstart: (ms) => { clearTimeout(timer); timer = setTimeout(fin, ms + 5000); },
@@ -373,7 +373,7 @@
   const STOPS = [
     { em: "⛄", title: "1월 · 평범한 겨울", seq: [
       { travel: "2020-01-02" },
-      { say: ["타임머신 도착! 여기는 2020년 1월이에요.", "가게 다섯 곳이 있어요. 모두 진짜 있는 회사예요.", "가게 그림을 누르면 무슨 가게인지 알려 줄게요.", "동전 10개를 가게에 놓아 볼까요? '사기'를 누르면 그 가게 조각을 사요."], mood: "happy" },
+      { say: ["타임머신 도착! 여기는 2020년 1월이에요.", "가게 다섯 곳이 있어요. 모두 진짜 있는 회사예요.", "가게 이름 아래에 무슨 일을 하는 가게인지 적혀 있어요.", "동전 10개를 가게에 놓아 볼까요? '사기'를 누르면 그 가게 조각을 사요."], mood: "happy" },
       { trade: "마음에 드는 가게에서 '사기'를 눌러요. 여러 가게에 나눠 사도 돼요!", need: 1, parent: "이 가게를 고른 이유가 뭐야?", first: true },
     ] },
     { em: "🦠", title: "1월 말 · 이상한 뉴스", seq: [
@@ -467,8 +467,8 @@
       const r = ratio(s.sym, START, S.di), v = val(s.sym);
       const cls = r >= 1 ? "up" : "down";
       return `<div class="shop" data-shop="${s.sym}">
-        <button class="em" data-act="what" data-sym="${s.sym}" aria-label="${s.kid} 설명 듣기">${s.e}</button>
-        <div><div class="nm">${s.kid}</div><div class="rl">${s.real} · ${s.sym}</div>
+        <span class="em" aria-hidden="true">${s.e}</span>
+        <div><div class="nm">${s.kid}</div><div class="rl">${s.real} · ${s.sym}</div><div class="rl">${s.what}</div>
           <div class="px"><span>조각 ${won(s.sym).toLocaleString("ko-KR")}원</span><b class="${cls}">${r >= 1 ? "▲" : "▼"} ${Math.abs(Math.round((r - 1) * 100))}%</b></div>${spark(s.sym)}</div>
         <div class="mine"><b>🪙 ${v > 0.005 ? c1(v) : 0}</b>
           <div class="btns"><button class="buy" data-act="buy" data-sym="${s.sym}" ${canTrade && S.cash > 0.005 ? "" : "disabled"}>사기</button><button class="sell" data-act="sell" data-sym="${s.sym}" ${canTrade && v > 0.005 ? "" : "disabled"}>팔기</button></div></div>
@@ -488,7 +488,9 @@
   const tripGoing = () => (S.stop > 0 || S.step > 1) && !tripEnded();
   const guideStep = (i, kicker = "다음에 할 것") => ({ kicker, e: GUIDES[i].e, title: `${i + 1}편 · ${GUIDES[i].title}`, sub: i < BASIC ? "짧은 그림 영상" : "그림 영상 + 퀴즈 한 문제", attrs: `data-act="guide" data-i="${i}"` });
   const labStep = (x, kicker, sub) => ({ kicker, e: x.e, title: `겪어 보기 · ${x.title}`, sub, attrs: `data-act="labopen" data-i="${x.lab}" data-m="${mode()}"` });
-  // 보다 만 것이 있으면 이어서, 없으면 순서대로: 처음 3편 → 이익·재무제표·차트 3편 → 여행 → 나머지 투자 학교 → 겪어 보기 → 투자 비밀
+  // 보다 만 것이 있으면 이어서, 없으면 순서대로: 처음 3편 → 이익·재무제표·차트 3편 → 여행 → AFTER_TRIP
+  // 여행 뒤에는 관련 영상을 본 바로 다음에 겪어 보기를 해요. 글자는 영상 id, 숫자는 겪어 보기 번호(0부터)
+  const AFTER_TRIP = ["g7", 0, 1, "g8", "g9", "g10", "g11", 2, "g12", "g13", "g14", "g15", "g16", 4, "g17", "g18", 3, "g19"];
   function nextStep() {
     const lab = LAB.pending();
     if (lab) return labStep(lab, "이어서 하기", `${lab.i + 1} / ${lab.n} 화면부터`);
@@ -501,12 +503,12 @@
     i = unseen(BASIC, PRE);
     if (i >= 0) return guideStep(i);
     if (!L.trip && !tripEnded()) return tripStep("다음에 할 것", "동전 10개 · 가게 5곳 · 진짜 값");
-    i = unseen(PRE, SCHOOL);
-    if (i >= 0) return guideStep(i);
-    const x = LAB.firstUnseen();
-    if (x) return labStep(x, "다음에 할 것", mode() === "easy" ? "손으로 해 보는 짧은 체험" : "실제 기록으로 겪어 보기");
-    i = unseen(SCHOOL, GUIDES.length);
-    return i >= 0 ? guideStep(i) : null;
+    for (const item of AFTER_TRIP) {
+      if (typeof item === "string") { if (!L[item]) return guideStep(gIdx(item)); continue; }
+      const x = LAB.unseen(item);
+      if (x) return labStep(x, "다음에 할 것", mode() === "easy" ? "손으로 해 보는 짧은 체험" : "실제 기록으로 겪어 보기");
+    }
+    return null;
   }
   const nextButton = (n) => `<button class="big main next" ${n.attrs}>${badge("play")}<div><em>${n.kicker}</em>${n.title}<small>${n.sub}</small></div></button>`;
 
@@ -553,13 +555,13 @@
         ${LAB.buttons(m)}`)}
       ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
       <div class="menu"><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
-      <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말 · 누르면 소리로 읽어 줘요</small></div></button></div>
-      <p class="note">${SP.supported ? "🔊 소리를 켜면 글을 읽어 줘요." : "이 브라우저는 소리 읽기를 지원하지 않아요. 엄마·아빠가 읽어 주세요."}<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
+      <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말을 쉬운 말로</small></div></button></div>
+      <p class="note">엄마·아빠가 함께 읽어 주면 더 좋아요.<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
   }
 
   function renderWords() {
     $("#main").innerHTML = `
-      <div class="banner"><span class="em">📖</span><div><b>투자 말 사전</b><small>낱말을 누르면 읽어 줘요 · 📺는 그 영상 보기</small></div></div>
+      <div class="banner"><span class="em">📖</span><div><b>투자 말 사전</b><small>📺를 누르면 그 영상을 볼 수 있어요</small></div></div>
       <div class="words">${WORDS.map(([w, e, m, g], i) => `<div class="word"><button data-act="word" data-i="${i}"><span>${e}</span><div><b>${w}</b><small>${m}</small></div></button><button class="iconbtn" data-act="guide" data-i="${gIdx(g)}" aria-label="${GUIDES[gIdx(g)].title} 영상 보기">📺</button></div>`).join("")}</div>
       <div class="menu"><button class="big" data-act="home"><span>⬅️</span><div>처음 화면으로</div></button></div>`;
   }
@@ -575,7 +577,7 @@
   function bubble(html, m = "ok", talk = false) {
     const box = $("#bubble .in");
     if (!html) { box.innerHTML = ""; return; }
-    box.innerHTML = `<div class="bub"><div class="say"><div class="who${talk ? " talk" : ""}"><i></i><i></i><i></i><i></i><span>라움스톡 안내</span></div>${html}</div></div>`;
+    box.innerHTML = `<div class="bub"><div class="say"><div class="who${talk && SP.supported ? " talk" : ""}"><i></i><i></i><i></i><i></i><span>라움스톡 안내</span></div>${html}</div></div>`;
   }
 
   // ---------- 여행 진행 ----------
