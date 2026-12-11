@@ -281,6 +281,8 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
 .sp-resume[hidden] { display: none; }
 .sp-more { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .sp-more.sp-two { grid-template-columns: 1fr 1fr; }
+.sp-shop { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; color: var(--text); padding: 12px; border-radius: 14px; background: rgb(18 26 46 / .9); border: 1px solid var(--line); }
+.sp-shop small { color: var(--muted); } .sp-shop .sp-sm { margin: 0; }
 .sp-more button { display: grid; gap: 2px; justify-items: start; text-align: left; padding: 12px; border-radius: 14px; background: rgb(18 26 46 / .9); border: 1px solid var(--line); backdrop-filter: blur(6px); transition: transform .15s; }
 .sp-more span { font-size: 1.25rem; } .sp-more b { font-size: .95rem; } .sp-more small { color: var(--muted); font-size: .74rem; line-height: 1.35; }
 .sp-note { font-size: .72rem; color: var(--muted); margin-top: 6px; }
@@ -438,6 +440,7 @@ dd.kid { color: #ffd98a; font-size: .85rem; }
       <button data-splash="train"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></span><b>연습 문제</b><small>오해 · 차트 · 선택</small></button>
     </div>
     <p class="sp-q">여럿이 함께</p>
+    <a href="shop.html" class="sp-shop"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5.5h4V20"/></svg></span><span class="sp-tx"><b>우리 집 가게 놀이</b><small>폰 한 대로 가족이 마주 앉아 · 15분</small></span></a>
     <div class="sp-more sp-two">
       <button data-splash="teach"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5zM6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/></svg></span><b>교실 모드</b><small>선생님과 반 전체</small></button>
       <button data-splash="mp"><span class="sp-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.5-3.5 2.7-5 5.5-5s5 1.5 5.5 5M15 14.5c3 0 5 1.5 5.5 4.5"/></svg></span><b>친구와 겨루기</b><small>가까이 있는 친구와</small></button>

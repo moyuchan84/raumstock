@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
+<title>라움스톡 · 우리 집 가게 놀이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 꼬마 탐험가와 같은 색: 아이보리 바탕 + 네이비 글씨 + 골드 포인트 */
+:root {
+  --sky: #f5f2eb; --paper: #fffefb; --paper-2: #f4f1ea; --ink: #1b2438; --muted: #6b7080;
+  --sun: #e6c371; --sun-soft: #f7eed9; --mint: #1d6f5b; --up: #c8434a; --down: #3563b8; --line: #e4ded1; --line-2: #d3cab6;
+  --shadow: 0 1px 2px rgb(27 36 56 / .05), 0 8px 24px -12px rgb(27 36 56 / .18);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sky); color: var(--ink); font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: 17px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--paper-2); padding: 8px 14px; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1 { margin: 2px 0 6px; font-size: 1.6rem; line-height: 1.3; }
+h2 { margin: 0 0 8px; font-size: 1.05rem; }
+h2 small { font-weight: 500; color: var(--muted); margin-left: 6px; }
+p { margin: 0; }
+.wrapper { max-width: 560px; margin: 0 auto; padding: 12px 14px calc(32px + env(safe-area-inset-bottom)); }
+.back { display: inline-block; color: var(--muted); text-decoration: none; padding: 6px 0; font-size: .9rem; }
+#app { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.ri { display: inline-block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ri .ri-f { fill: #d9ad4c; fill-opacity: .26; stroke: none; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+.muted, .note { color: var(--muted); font-size: .9rem; }
+.note { text-align: center; font-size: .8rem; }
+.center { text-align: center; }
+.hero { text-align: center; padding: 12px 0; }
+.hero > .ri { width: 84px; height: 84px; color: #7a5f22; }
+.card, .board { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; }
+.name { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 8px; font-size: .9rem; }
+.name input { width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--line-2); background: #fff; padding: 6px 12px; }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+.main { width: 100%; min-height: 56px; background: var(--sun); font-weight: 800; font-size: 1.2rem; }
+.sub { width: 100%; background: var(--ink); color: #fff; font-weight: 700; }
+.link { border: 0; background: none; color: var(--muted); text-decoration: underline; font-size: .85rem; justify-self: center; }
+.say { font-size: 1.05rem; }
+.word { padding: 10px 14px; border-radius: 14px; background: var(--sun-soft); font-size: .92rem; }
+.word b { display: block; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-bottom: 10px; }
+.seg.wrap { display: flex; flex-wrap: wrap; }
+.seg button { font-size: .92rem; padding: 8px 10px; }
+.seg button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.line small { display: block; color: var(--muted); font-size: .82rem; }
+.line > b { white-space: nowrap; }
+.line { flex-wrap: wrap; }
+.step { display: flex; margin-left: auto; align-items: center; gap: 4px; }
+.step button { width: 48px; padding: 0; font-size: 1.3rem; }
+.step output { min-width: 36px; text-align: center; font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.choices { display: grid; gap: 10px; }
+.choices button { text-align: left; padding: 14px 16px; background: var(--paper); box-shadow: var(--shadow); }
+.choices small { display: block; color: var(--muted); font-size: .88rem; }
+.effect { text-align: center; font-weight: 800; }
+.effect.up { color: var(--up); } .effect.down { color: var(--down); }
+.big { font-size: 1.8rem; font-weight: 800; margin: 4px 0; }
+.warn { color: var(--up); font-size: .88rem; min-height: 1.4em; }
+.log, ol { margin: 0; padding-left: 20px; }
+.board dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; text-align: center; }
+.board dt { font-size: .75rem; color: var(--muted); }
+.board dd { margin: 0; font-size: 1.4rem; font-weight: 800; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+th { font-size: .75rem; color: var(--muted); font-weight: 600; }
+th, td { padding: 6px 4px; text-align: right; border-top: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+.legend { display: flex; gap: 14px; font-size: .85rem; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--sun); }
+.legend .v::before { background: var(--ink); }
+.chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+.chart figure { margin: 0; text-align: center; font-size: .85rem; line-height: 1.35; }
+.chart figcaption small { color: var(--muted); font-size: .72rem; }
+.bars { height: 120px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; border-bottom: 1px solid var(--line-2); margin-bottom: 4px; }
+.bars i { width: 16px; border-radius: 4px 4px 0 0; }
+.bars .p { background: var(--sun); } .bars .v { background: var(--ink); }
+.bars .p.neg { background: repeating-linear-gradient(45deg, var(--down) 0 3px, transparent 3px 6px); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">‹ 라움스톡 처음으로</a>
+  <main id="app"></main>
+</div>
+<script src="icons.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
