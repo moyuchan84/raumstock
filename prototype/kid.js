@@ -554,7 +554,7 @@
         <p class="modehint">${grown ? "용어 풀이 · 숫자 · 흔한 오해까지 담아 처음부터 설명해요." : "짧은 말로, 손으로 직접 해 보며 알아봐요."}</p>
         ${LAB.buttons(m)}`)}
       ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
-      <div class="menu"><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
+      <div class="menu"><a class="big" href="shop.html">${badge("🏪")}<div>우리 집 가게 놀이<small>폰 한 대로 가족이 함께 · 빵집 조각 사고팔기</small></div></a><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
       <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말을 쉬운 말로</small></div></button></div>
       <p class="note">엄마·아빠가 함께 읽어 주면 더 좋아요.<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
   }
