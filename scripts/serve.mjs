@@ -27,6 +27,8 @@ const types = {
 
 const server = createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  // 로컬에서도 Vercel 함수(/api/brief)가 돌게
+  if (path === "/api/brief") return (await import("../prototype/api/brief.mjs")).default(req, res);
   if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(root, path));
   if (!file.startsWith(root)) return res.writeHead(403).end();
