@@ -5,6 +5,7 @@
 - 컨셉: [docs/CONCEPT.md](docs/CONCEPT.md)
 - 전체 기획서: [docs/PLANNING.md](docs/PLANNING.md)
 - 우리 집 가게 놀이 가이드: [docs/SHOP_GAME.md](docs/SHOP_GAME.md)
+- 아침 10분 시황판 가이드: [docs/DAILY_BRIEF.md](docs/DAILY_BRIEF.md)
 - 아트 & 출시 계획: [docs/ART_AND_RELEASE.md](docs/ART_AND_RELEASE.md)
 - 프로토타입: `node scripts/serve.mjs` 후 http://localhost:5179 (VS Code에서는 F5 → "Prototype (Chrome)")
   - `index.html` — 투자 아카데미: 스토리 챕터 1~7장 + 증권앱(MTS) 화면, 실제 2020년 일별 가격
@@ -12,6 +13,7 @@
   - 앱을 켜면 로고 화면이 잠깐 나온 뒤(누르면 바로 넘어감, 같은 탭에서는 한 번만) 시작 화면(스플래시)은 세 묶음: 하던 스토리가 있으면 맨 위 ▶ 이어서 하기, 처음이면 큰 두 개(🧒 아이와 함께 = 꼬마 탐험가 · 📖 어른 혼자 배우기 = 스토리 1장), 익숙해지면 작은 칸(역사 속 장 = 스테이지 · 랜덤 도전 · 연습 문제 = 실전 훈련), 여럿이 함께(교실 모드 · 친구와 겨루기)
   - `stage.js` — 스테이지: ⏳ 타임머신 실제 14개(1987 블랙 먼데이 ~ 2023 AI 랠리, 한국 동학개미 포함) + 가상 7개(시나리오 엔진), 랜덤(실제 구간 무작위 + 연도 맞히기 / 가상 시나리오 무작위)
   - `shop.html` — 🏪 우리 집 가게 놀이: 폰 한 대를 가운데 두고 하는 가족 놀이(빵집 조각 팔기 → 사장의 결정 · 사건 · 배당 · 장터 · 이유 말하기, 4년). 규칙은 [docs/SHOP_GAME.md](docs/SHOP_GAME.md)
+  - `brief.html` — 아침 10분 시황판: 지수·환율·금리·유가·공포지수의 마지막 값과 평소 대비 크기, 내 생각 기록. 값은 `api/brief.mjs`가 받아 옴
   - `train.js` — 실전 훈련: 진실과 오해, 차트 읽기, 선택의 순간
   - `free.html` — 8장 자유 투자: 주 단위 1년, ETF·채권·금·원유, 자산배분, 시장의 4계절, 신용
 - 배포: https://raumstock.vercel.app (Vercel poc 팀 `raumstock` 프로젝트, 이 브랜치에 푸시하면 자동 배포)
