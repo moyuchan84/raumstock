@@ -76,6 +76,14 @@
       if (old || changed) out.push({ t: "돌아보기", f: `${old ? `사흘 넘게 지났는데 아직 돌아보지 않은 카드가 <b>${old}장</b>이에요. ` : ""}${changed ? `돌아본 카드 중 <b>${changed}장</b>은 "이유가 달라졌어요"라고 답했어요.` : ""}`,
         q: changed ? "산 이유가 달라졌는데 아직 들고 있다면, 지금 들고 있는 새로운 이유는 무엇인가요?" : "지금 그 카드를 열어 보면 산 이유가 아직도 맞나요?", a: ["점검 카드 보기", "check.html"] });
     }
+    const sp = read("raum.spot.v1", {}), sr = Object.values(sp);
+    if (sr.length >= 3) {
+      const all = sr.reduce((a, x) => a + x.all, 0), hit = sr.reduce((a, x) => a + x.hit, 0), fa = sr.reduce((a, x) => a + x.fa, 0), miss = {};
+      for (const x of sr) for (const k of x.missed || []) miss[k] = (miss[k] || 0) + 1;
+      const top = Object.entries(miss).sort((a, b) => b[1] - a[1])[0], NAME = { sure: "확실 · 무조건", promise: "수익률 약속", rush: "재촉", proof: "수익 인증", secret: "비밀 · 내부 정보", pay: "돈부터 내라는 말", crowd: "다들 한다는 말", auth: "권위 빌리기", norisk: "위험 이야기 빼기" };
+      out.push({ t: "위험한 말 알아보기", f: `감별 연습 ${sr.length}개에서 위험 신호 ${all}개 중 ${hit}개를 찾았어요.${top ? ` 가장 자주 놓친 건 <b>${NAME[top[0]]}</b>(${top[1]}번)이에요.` : ""}${fa >= 2 ? ` 괜찮은 문장을 의심한 것도 ${fa}번 있었어요.` : ""}`,
+        q: top ? "그 말을 실제로 들으면 어떤 기분이 들 것 같나요? 그때 나를 붙잡아 줄 한마디를 미리 정해 둘까요?" : "실제 글에서는 신호가 더 교묘하게 섞여 있어요. 돈 이야기가 나오면 하루를 두고 다시 읽어 볼 수 있나요?", a: ["감별 연습 다시 하기", "spot.html"] });
+    }
     return out;
   }
 
@@ -109,7 +117,7 @@
     saveNote: () => { try { localStorage.setItem(NOTE, JSON.stringify(($("#note").value || "").trim())); $("#sn").textContent = "적어 뒀어요 ✓"; } catch { $("#sn").textContent = "저장할 수 없어요"; } },
     wipe: () => {
       if (!wipe) { wipe = true; return render(); }
-      ["raum.risk.v1", CARDS, NOTE, "raum.check.draft.v1"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+      ["raum.risk.v1", CARDS, NOTE, "raum.spot.v1", "raum.check.draft.v1"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
       wipe = false; render();
     },
   };

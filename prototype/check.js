@@ -40,7 +40,7 @@
       <div class="opts">${WHY.map(([k, t]) => `<button data-act="multi" data-k="why" data-v="${k}" class="${(A.why || []).includes(k) ? "on" : ""}" aria-pressed="${(A.why || []).includes(k)}">${t}</button>`).join("")}</div>
       <label class="lab">한 줄로 쓰면?<input type="text" id="f-whyText" maxlength="120" value="${esc(A.whyText)}" placeholder="내 말로 한 줄"></label>`,
       ok: () => (A.why || []).length > 0, hint: "하나 이상 골라 주세요." },
-    { title: "'무조건 오른대요'라는 말을 들었나요?", body: () => `<p class="small">'지금 아니면 늦어요', '확실해요', '무조건' 같은 말이에요.</p>
+    { title: "'무조건 오른대요'라는 말을 들었나요?", body: () => `<p class="small">'지금 아니면 늦어요', '확실해요', '무조건' 같은 말이에요. 헷갈리면 <a href="spot.html">감별 연습</a>을 해 보세요.</p>
       <div class="opts">${[["yes", "네, 들었어요"], ["no", "아니요"], ["unsure", "잘 모르겠어요"]].map(([k, t]) => `<button data-act="pick" data-k="heard" data-v="${k}" class="${A.heard === k ? "on" : ""}" aria-pressed="${A.heard === k}">${t}</button>`).join("")}</div>`,
       ok: () => !!A.heard, hint: "하나를 골라 주세요." },
     { title: "이 돈은 언제 쓸 돈이에요?", body: () => `<div class="opts">${MONEY.map(([k, t]) => `<button data-act="pick" data-k="money" data-v="${k}" class="${A.money === k ? "on" : ""}" aria-pressed="${A.money === k}">${t}</button>`).join("")}</div>`,
