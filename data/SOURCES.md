@@ -43,3 +43,9 @@
 ## 아침 시황판 (`prototype/api/brief.mjs`)
 - 열 때마다 Yahoo Finance chart API에서 최근 1년 일별 값을 받습니다: `^KS11`, `^GSPC`, `^IXIC`, `KRW=X`, `^TNX`, `CL=F`, `^VIX`.
 - 저장소에 값을 남기지 않습니다. 공식 지원 API가 아니므로 출시 전에는 이용이 허락된 데이터(한국은행 ECOS, FRED, 거래소 계약 등)로 바꿔야 합니다.
+
+## 회사 뜯어보기 (`prototype/company-data.js`)
+- `node scripts/fetch-companies.mjs`로 받습니다. 연간 매출·순이익·자산·부채와 최근 12개월 순이익은 Yahoo Finance fundamentals-timeseries, 조각 수(시가총액 ÷ 주가)는 한국 회사는 네이버 증권, 미국 회사는 Yahoo Finance입니다.
+- 2026-12-11 대조: 애플·넷플릭스·디즈니·맥도날드·코카콜라의 순이익·자산은 SEC 공시와 같았고, 매출은 맥도날드만 1~2% 낮았습니다. 영업이익은 Yahoo 계산이 공시와 크게 달라 화면에서 뺐습니다. 한국 회사 숫자는 DART 공시와 대조하지 않았습니다.
+- 지금 주가는 `prototype/api/price.mjs`가 Yahoo Finance chart API에서 받습니다.
+- 비공식 주소입니다. 출시 전에는 이용이 허락된 데이터(DART OpenAPI, SEC EDGAR 등)로 바꿔야 합니다.
