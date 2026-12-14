@@ -14,6 +14,7 @@
   - `stage.js` — 스테이지: ⏳ 타임머신 실제 14개(1987 블랙 먼데이 ~ 2023 AI 랠리, 한국 동학개미 포함) + 가상 7개(시나리오 엔진), 랜덤(실제 구간 무작위 + 연도 맞히기 / 가상 시나리오 무작위)
   - `shop.html` — 🏪 우리 집 가게 놀이: 폰 한 대를 가운데 두고 하는 가족 놀이(빵집 조각 팔기 → 사장의 결정 · 사건 · 배당 · 장터 · 이유 말하기, 4년). 규칙은 [docs/SHOP_GAME.md](docs/SHOP_GAME.md)
   - `brief.html` — 아침 10분 시황판: 지수·환율·금리·유가·공포지수의 마지막 값과 평소 대비 크기, 내 생각 기록. 값은 `api/brief.mjs`가 받아 옴
+  - `company.html` — 회사 뜯어보기: 10개 회사의 버는 법·매출·순이익·빚·값과 내 생각 기록. 재무 숫자는 `node scripts/fetch-companies.mjs`로 갱신, 주가는 `api/price.mjs`. 가이드: `docs/COMPANY.md`
   - `train.js` — 실전 훈련: 진실과 오해, 차트 읽기, 선택의 순간
   - `free.html` — 8장 자유 투자: 주 단위 1년, ETF·채권·금·원유, 자산배분, 시장의 4계절, 신용
 - 배포: https://raumstock.vercel.app (Vercel poc 팀 `raumstock` 프로젝트, 이 브랜치에 푸시하면 자동 배포)
