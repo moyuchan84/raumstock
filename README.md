@@ -17,6 +17,7 @@
   - `company.html` — 회사 뜯어보기: 10개 회사의 버는 법·매출·순이익·빚·값과 내 생각 기록. 재무 숫자는 `node scripts/fetch-companies.mjs`로 갱신, 주가는 `api/price.mjs`. 가이드: `docs/COMPANY.md`
   - `check.html` — 사기 전 5분 점검: 주문 전에 여덟 가지 질문에 답해 점검 카드로 남김(판정 없이 '더 알아볼 것'만). 가이드: `docs/PRE_BUY_CHECK.md`
   - `drop.html` — 얼마나 떨어져도 버틸까?: 진짜 가격을 한 구간씩 넘기며 내 흔들림 지점 알아보기(연도·이름은 끝에 공개). 결과는 `risk.js`로 저장되어 점검표가 읽음. 아이디어 목록: `docs/FEATURE_IDEAS.md`
+  - `mirror.html` — 내 투자 버릇 거울: 하락 체험·점검 카드 기록을 모아 버릇을 비추고 '스스로에게 물어볼 것'만 보여 줌(판정 없음). 가이드: `docs/HABIT_MIRROR.md`
   - `train.js` — 실전 훈련: 진실과 오해, 차트 읽기, 선택의 순간
   - `free.html` — 8장 자유 투자: 주 단위 1년, ETF·채권·금·원유, 자산배분, 시장의 4계절, 신용
 - 배포: https://raumstock.vercel.app (Vercel poc 팀 `raumstock` 프로젝트, 이 브랜치에 푸시하면 자동 배포)
