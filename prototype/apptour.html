@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>라움스톡 · 증권 앱 화면 투어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+  .phone { border: 1px solid var(--line); border-radius: 22px; background: #0e1527; overflow: hidden; }
+  .ph-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .ph-h span { color: var(--muted); font-size: .76rem; }
+  .ph-b { display: grid; gap: 10px; padding: 14px; }
+  .px { font-size: 2.1rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  button.hs { display: grid; gap: 2px; text-align: left; min-height: 56px; padding: 10px 12px; border-radius: 12px; border: 1px dashed #4a5b86; background: var(--surface-2); }
+  button.hs small { color: var(--muted); font-size: .74rem; }
+  button.hs b { font-variant-numeric: tabular-nums; }
+  button.hs.seen { border-style: solid; border-color: #3fb68b; }
+  button.hs.on { border-color: var(--accent); border-style: solid; }
+  .bk { display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+  .bk button { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: 8px; border: 0; background: transparent; text-align: left; overflow: hidden; }
+  .bk button i { position: absolute; top: 0; bottom: 0; right: 0; opacity: .22; }
+  .bk .sell i { background: var(--down); } .bk .buy i { background: var(--up); }
+  .bk .sell b { color: var(--down); } .bk .buy b { color: var(--up); }
+  .bk button span { text-align: right; position: relative; }
+  .bk button b { position: relative; }
+  .bk button.on { outline: 2px solid var(--accent); }
+  .bk .mid { text-align: center; color: var(--muted); font-size: .76rem; padding: 4px 0; }
+  .ord .seg button { flex: 1; }
+  .ord .seg .buy.on { background: var(--up); border-color: var(--up); color: #fff; }
+  .ord .seg .sell.on { background: var(--down); border-color: var(--down); color: #fff; }
+  .stp { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; align-items: center; }
+  .stp input { text-align: center; }
+  .stp button { padding: 0; font-size: 1.2rem; }
+  .sum { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: .88rem; font-variant-numeric: tabular-nums; }
+  .sum .row { gap: 2px 8px; }
+  .log { display: grid; gap: 6px; font-size: .86rem; }
+  .log div { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .tabs button { min-height: 40px; padding: 4px 2px; font-size: .78rem; border-radius: 10px; }
+  .q { display: grid; gap: 8px; }
+  .ans { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border-left: 3px solid var(--accent); font-size: .9rem; }
+  .opts button.right { border-color: #5eead4; background: rgba(94, 234, 212, .1); }
+  .opts button.pick { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">‹ 라움스톡 처음으로</a>
+  <main id="app"></main>
+</div>
+<script src="apptour.js"></script>
+</body>
+</html>
