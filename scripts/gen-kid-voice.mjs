@@ -35,7 +35,7 @@ function loadApp() {
   };
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ["speak.js", "daily.js", "art.js", "fin.js", "stages-real.js", "long-real.js", "lab-easy.js", "lab-full.js", "kid-lab.js", "rival.js", "kid-vs.js", "kid-heart.js", "kid.js"]) {
+  for (const f of ["speak.js", "daily.js", "art.js", "fin.js", "stages-real.js", "long-real.js", "lab-easy.js", "lab-full.js", "kid-lab.js", "rival.js", "kid-vs.js", "kid-heart.js", "kid-tour.js", "kid.js"]) {
     vm.runInContext(readFileSync(join(SRC, f), "utf8"), ctx, { filename: f });
   }
   return ctx;
