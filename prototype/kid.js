@@ -444,6 +444,12 @@
     show: () => { cancelTalk(); view = "heart"; S.phase = "intro"; save(); render(); scrollTo(0, 0); },
     home: () => goHome(),
   });
+  // ---------- 사요 · 팔아요 눌러 보기 (kid-tour.js) ----------
+  const TOUR = window.RAUM_KID_TOUR({
+    $,
+    show: () => { cancelTalk(); view = "tour"; S.phase = "intro"; save(); render(); scrollTo(0, 0); },
+    home: () => goHome(),
+  });
   function goHome() { cancelTalk(); VS.close(); view = "home"; if (S.phase === "end") S.phase = "intro"; save(); render(); scrollTo(0, 0); }
 
   // ---------- 그리기 ----------
@@ -543,6 +549,7 @@
     if (view === "lab") return LAB.render();
     if (view === "vs") return VS.render();
     if (view === "heart") return HEART.render();
+    if (view === "tour") return TOUR.render();
     const m = mode(), grown = m === "full", n = nextStep(), going = tripGoing(), started = S.stop > 0 || S.step > 1;
     const stars = GUIDES.filter((g) => L[g.id] === "quiz").length;
     $("#main").innerHTML = `
@@ -563,6 +570,7 @@
       ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
       <div class="menu"><a class="big" href="shop.html">${badge("🏪")}<div>우리 집 가게 놀이<small>폰 한 대로 가족이 함께 · 빵집 조각 사고팔기</small></div></a><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
       <button class="big" data-act="heartopen">${badge("💭")}<div>마음 놀이<small>친구가 하는 말 · 동전이 줄어들 때 내 마음</small></div></button>
+      <button class="big" data-act="touropen">${badge("📱")}<div>사요 · 팔아요 눌러 보기<small>사탕 가게 조각을 가짜 동전으로 사고팔기</small></div></button>
       <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말을 쉬운 말로</small></div></button></div>
       <p class="note">엄마·아빠가 함께 읽어 주면 더 좋아요.<br>교육용 시뮬레이션이에요. 투자 권유가 아니에요.</p>`;
   }
@@ -881,6 +889,7 @@
     if (!b || b.disabled) return;
     const a = b.dataset.act;
     if (a === "sound") { SP.setOn(!SP.on); return renderTop(); }
+    if (a.startsWith("tour")) { if (TH) closeGuide(); return TOUR.act(a, b.dataset); }
     if (a.startsWith("heart")) { if (TH) closeGuide(); return HEART.act(a, b.dataset); }
     if (a.startsWith("vs")) { if (TH) closeGuide(); return VS.act(a, b.dataset); }
     if (a.startsWith("lab")) { if (TH) closeGuide(); return LAB.act(a, b.dataset); }
