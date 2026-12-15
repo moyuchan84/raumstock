@@ -774,9 +774,20 @@
       ...(S.why === null ? [] : [["1월에 고른 이유", FIRST_WHY[S.why]]]),
       ...S.log.map((x) => [STOPS[x.stop].title, [x.change === null ? "🧘 그대로 뒀어" : `🔄 바꾼 이유: ${CHANGE_WHY[x.change]}`, x.check === null ? "" : `처음 이유는? ${CHECK[x.check]}`].filter(Boolean).join("<br>")]),
     ];
+    // 점수 없이 '어떻게 했는지'만 짚어 주고, 스스로 물어볼 질문을 하나씩 붙여요 (어른용 mirror.html의 아이 버전)
+    const habits = [];
+    const plain = (t) => t.replace(/^\S+\s/, "");
+    if (S.why !== null) habits.push([`1월에는 “${plain(FIRST_WHY[S.why])}” 가게를 골랐어요.`, S.why === 3 ? "값이 오를 것 같다고 생각한 건 왜일까?" : "그 이유를 친구에게 한 문장으로 말해 볼 수 있을까?"]);
+    const byPrice = S.log.filter((x) => x.change === 1 || x.change === 2).length;
+    if (byPrice) habits.push([`값이 올라서 · 내려서 바꾼 적이 ${byPrice}번 있어요.`, "값만 달라진 걸까, 가게가 하는 일도 달라진 걸까?"]);
+    if (S.log.length && S.log.every((x) => x.change === null)) habits.push(["모든 때에 그대로 뒀어요.", "그대로 둔 건 왜였을까? 그것도 하나의 선택이에요."]);
+    if (S.log.some((x) => x.check === 2)) habits.push(["“잘 모르겠어”라고 답한 때가 있어요.", "모를 땐 모른다고 말하는 게 좋은 습관이에요. 무엇을 알면 정할 수 있을까?"]);
+    if (S.flags.spread) habits.push(["여러 가게에 나눠 담았어요.", "한 곳에만 담았다면 어떻게 달라졌을까?"]);
+    const habitCard = habits.length ? `<div class="card"><h2>👀 내 버릇 살펴보기</h2><ul>${habits.slice(0, 4).map(([f, q]) => `<li>${f}<br><b>스스로에게 물어봐요:</b> ${q}</li>`).join("")}</ul><p class="small">좋고 나쁨은 없어요. 어떻게 했는지 알아 두는 거예요.</p></div>` : "";
     $("#main").innerHTML = `
       <div class="banner"><span class="em">🎆</span><div><b>2020년 여행 끝!</b><small>진짜 2020년 값으로 계산했어요</small></div></div>
       ${thoughts.length ? `<div class="card"><h2>📝 내가 생각한 것들</h2><div class="thoughts">${thoughts.map(([k, v]) => `<div><small>${k}</small>${v}</div>`).join("")}</div></div>` : ""}
+      ${habitCard}
       <div class="card"><h2>받은 스티커</h2><div class="stickers">${stickers.map(([e, n, ok], i) => `<div class="sticker ${ok ? "" : "no"}" style="animation-delay:${i * 0.12}s"><span>${e}</span>${n}</div>`).join("")}</div></div>
       <div class="card"><h2>내 동전 10개는?</h2>
         <div class="cmp"><div><span>🧒 내가 한 대로</span><b>${c1(tot)}개</b></div><div><span>📌 1월에 고른 그대로 뒀다면</span><b>${c1(keep)}개</b></div><div><span>🐷 저금통에만 뒀다면</span><b>10개</b></div></div>
