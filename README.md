@@ -18,6 +18,7 @@
   - `check.html` — 사기 전 5분 점검: 주문 전에 여덟 가지 질문에 답해 점검 카드로 남김(판정 없이 '더 알아볼 것'만). 가이드: `docs/PRE_BUY_CHECK.md`
   - `drop.html` — 얼마나 떨어져도 버틸까?: 진짜 가격을 한 구간씩 넘기며 내 흔들림 지점 알아보기(연도·이름은 끝에 공개). 결과는 `risk.js`로 저장되어 점검표가 읽음. 아이디어 목록: `docs/FEATURE_IDEAS.md`
   - `mirror.html` — 내 투자 버릇 거울: 하락 체험·점검 카드 기록을 모아 버릇을 비추고 '스스로에게 물어볼 것'만 보여 줌(판정 없음). 가이드: `docs/HABIT_MIRROR.md`
+  - `diary.html` — 투자 일기: 산 이유를 적고 사흘 뒤 "그때 이유가 지금도 맞나요?"에 답함(버릇 거울이 일기도 함께 읽음). 아이 버전은 `kid-diary.js`(한 줄 그림일기). 가이드: `docs/DIARY.md`
   - `spot.html` — '무조건 오른대요' 감별 연습: 지어낸 글 10개에서 위험 신호 문장을 눌러 찾고 이유 확인(괜찮은 글도 섞음). 가이드: `docs/SPOT_SURE_UP.md`
   - `words.html` · `glossary.js` — 어른용 투자 말 사전(49개)과, 도구 화면 속 낱말에 점선을 긋고 누르면 한 줄 풀이를 보여 주는 스크립트. 가이드: `docs/GLOSSARY.md`
   - `apptour.html` — 증권 앱 화면 투어: 가짜 돈 2,000만 원과 지어낸 종목으로 종목 화면 · 호가창 · 주문(지정가/시장가) · 내 계좌 · 흔한 실수를 눌러 보며 익힘. 가이드: `docs/APP_TOUR.md`. 아이 버전은 `kid-tour.js`(가이드 `docs/KID_TOUR.md`). 사기 전 점검의 아이 버전은 `kid-think.js`(`docs/KID_THINK.md`)

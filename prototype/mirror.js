@@ -84,6 +84,12 @@
       out.push({ t: "위험한 말 알아보기", f: `감별 연습 ${sr.length}개에서 위험 신호 ${all}개 중 ${hit}개를 찾았어요.${top ? ` 가장 자주 놓친 건 <b>${NAME[top[0]]}</b>(${top[1]}번)이에요.` : ""}${fa >= 2 ? ` 괜찮은 문장을 의심한 것도 ${fa}번 있었어요.` : ""}`,
         q: top ? "그 말을 실제로 들으면 어떤 기분이 들 것 같나요? 그때 나를 붙잡아 줄 한마디를 미리 정해 둘까요?" : "실제 글에서는 신호가 더 교묘하게 섞여 있어요. 돈 이야기가 나오면 하루를 두고 다시 읽어 볼 수 있나요?", a: ["감별 연습 다시 하기", "spot.html"] });
     }
+    const dy = read("raum.diary.v1", []);
+    if (dy.length >= 3) {
+      const fomo = dy.filter((e) => e.feel === "fomo").length, rev = dy.filter((e) => e.rev), ch = rev.filter((e) => e.rev.still === "changed").length, wait = dy.filter((e) => !e.rev && Date.now() - e.t > 3 * DAY).length;
+      out.push({ t: "투자 일기", f: `일기 ${dy.length}개를 썼고 ${rev.length}개를 돌아봤어요.${fomo ? ` <b>${fomo}번</b>은 '뒤처질까 조급했어요'라고 적었어요.` : ""}${ch ? ` 돌아본 것 중 <b>${ch}개</b>는 이유가 달라졌어요.` : ""}${wait ? ` 사흘 넘게 돌아보지 않은 일기가 <b>${wait}개</b> 있어요.` : ""}`,
+        q: fomo ? "조급했던 날 적은 이유는 조급하지 않았어도 같았을까요?" : ch ? "이유가 달라졌다면 처음 이유는 얼마나 단단했던 걸까요?" : "일기에 적은 이유 중 숫자나 근거로 확인할 수 있는 건 몇 개인가요?", a: ["투자 일기 보기", "diary.html"] });
+    }
     return out;
   }
 
@@ -97,7 +103,7 @@
   let wipe = false;
   function render() {
     const drops = R.load(), cards = read(CARDS, []), obs = observe(), note = read(NOTE, "");
-    const none = !drops.length && !cards.length;
+    const none = !drops.length && !cards.length && !read("raum.diary.v1", []).length;
     $("#app").innerHTML = `
       <header><p class="eyebrow">RAUMSTOCK · MIRROR</p><h1>내 투자 버릇 거울</h1>
         <p class="small">내가 해 본 연습과 적어 둔 카드를 모아서, 어떤 버릇이 보이는지 비춰 줘요. 맞다 · 틀리다는 말은 하지 않아요. 보고 나서 스스로 답해 보세요.</p></header>
@@ -117,7 +123,7 @@
     saveNote: () => { try { localStorage.setItem(NOTE, JSON.stringify(($("#note").value || "").trim())); $("#sn").textContent = "적어 뒀어요 ✓"; } catch { $("#sn").textContent = "저장할 수 없어요"; } },
     wipe: () => {
       if (!wipe) { wipe = true; return render(); }
-      ["raum.risk.v1", CARDS, NOTE, "raum.spot.v1", "raum.check.draft.v1"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+      ["raum.risk.v1", CARDS, NOTE, "raum.spot.v1", "raum.diary.v1", "raum.check.draft.v1"].forEach((k) => { try { localStorage.removeItem(k); } catch {} });
       wipe = false; render();
     },
   };
