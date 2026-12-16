@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>라움스톡 · 투자 말 사전</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tools.css">
+<style>main { display: grid; gap: 12px; }</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">‹ 라움스톡 처음으로</a>
+  <main>
+    <p class="eyebrow">투자 말 사전</p>
+    <h1>어려운 말, 한 줄로</h1>
+    <p class="what">증권 앱이나 뉴스에서 보는 낱말을 처음부터 풀어 썼어요. 다른 도구 화면에서도 점선이 그어진 말을 누르면 같은 풀이가 떠요.</p>
+    <input type="text" id="q" placeholder="찾을 말 (예: 호가, 배당)" aria-label="낱말 찾기" autocomplete="off">
+    <div id="list" class="stack"></div>
+    <p class="foot">교육용 설명이에요. 투자 권유가 아니에요.</p>
+  </main>
+</div>
+<script src="glossary.js"></script>
+<script>
+  const G = window.RAUM_GLOSS, list = document.querySelector("#list"), q = document.querySelector("#q");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const draw = () => {
+    const k = q.value.trim().toLowerCase();
+    const rows = G.filter((g) => !k || (g[0] + " " + g[1].join(" ") + " " + g[2]).toLowerCase().includes(k));
+    list.innerHTML = rows.length ? rows.map((g) => `<div class="card"><b>${esc(g[0])}</b><span class="small">${esc(g[2])}</span></div>`).join("") : `<div class="note">찾는 말이 없어요. 다른 말로 찾아보세요.</div>`;
+  };
+  q.addEventListener("input", draw); draw();
+</script>
+</body>
+</html>
