@@ -456,6 +456,12 @@
     show: () => { cancelTalk(); view = "think"; S.phase = "intro"; save(); render(); scrollTo(0, 0); },
     home: () => goHome(),
   });
+  // ---------- 한 줄 그림일기 (kid-diary.js) ----------
+  const DIARY = window.RAUM_KID_DIARY({
+    $,
+    show: () => { cancelTalk(); view = "diary"; S.phase = "intro"; save(); render(); scrollTo(0, 0); },
+    home: () => goHome(),
+  });
   function goHome() { cancelTalk(); VS.close(); view = "home"; if (S.phase === "end") S.phase = "intro"; save(); render(); scrollTo(0, 0); }
 
   // ---------- 그리기 ----------
@@ -557,6 +563,7 @@
     if (view === "heart") return HEART.render();
     if (view === "tour") return TOUR.render();
     if (view === "think") return THINK.render();
+    if (view === "diary") return DIARY.render();
     const m = mode(), grown = m === "full", n = nextStep(), going = tripGoing(), started = S.stop > 0 || S.step > 1;
     const stars = GUIDES.filter((g) => L[g.id] === "quiz").length;
     $("#main").innerHTML = `
@@ -577,6 +584,7 @@
       ${fold("secret", "secret", "어른도 잘 모르는 투자 비밀", count(SCHOOL, GUIDES.length), `<p class="foldnote">주문 · 수수료 · 반 토막 · 복리 · 매달 사기 · 분할 · 마음의 함정 · 시장 규칙. 아이와 어른이 같이 봐요!</p>${tiles(SCHOOL, GUIDES.length)}`)}
       <div class="menu"><a class="big" href="shop.html">${badge("🏪")}<div>우리 집 가게 놀이<small>폰 한 대로 가족이 함께 · 빵집 조각 사고팔기</small></div></a><button class="big" data-act="vsopen">${badge("vs")}<div>같이 겨루기<small>컴퓨터 친구 · 가까이 있는 친구와 나란히 보기</small></div></button>
       <button class="big" data-act="heartopen">${badge("💭")}<div>마음 놀이<small>친구가 하는 말 · 동전이 줄어들 때 내 마음</small></div></button>
+      <button class="big" data-act="diaryopen">${badge("📓")}<div>한 줄 그림일기<small>오늘 마음에 남은 것 · 며칠 뒤 다시 보기</small></div></button>
       <button class="big" data-act="thinkopen">${badge("🤔")}<div>사기 전 세 가지 물어보기<small>뭘 파는 가게야? · 왜 갖고 싶어? · 언제 쓸 돈이야?</small></div></button>
       <button class="big" data-act="touropen">${badge("📱")}<div>사요 · 팔아요 눌러 보기<small>사탕 가게 조각을 가짜 동전으로 사고팔기</small></div></button>
       <button class="big" data-act="words">${badge("book")}<div>투자 말 사전<small>${WORDS.length}개 낱말을 쉬운 말로</small></div></button></div>
@@ -908,6 +916,7 @@
     if (!b || b.disabled) return;
     const a = b.dataset.act;
     if (a === "sound") { SP.setOn(!SP.on); return renderTop(); }
+    if (a.startsWith("diary")) { if (TH) closeGuide(); return DIARY.act(a, b.dataset); }
     if (a.startsWith("think")) { if (TH) closeGuide(); return THINK.act(a, b.dataset); }
     if (a.startsWith("tour")) { if (TH) closeGuide(); return TOUR.act(a, b.dataset); }
     if (a.startsWith("heart")) { if (TH) closeGuide(); return HEART.act(a, b.dataset); }
