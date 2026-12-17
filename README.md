@@ -6,6 +6,7 @@
 - 전체 기획서: [docs/PLANNING.md](docs/PLANNING.md)
 - 우리 집 가게 놀이 가이드: [docs/SHOP_GAME.md](docs/SHOP_GAME.md)
 - 아침 10분 시황판 가이드: [docs/DAILY_BRIEF.md](docs/DAILY_BRIEF.md)
+- 큰 움직임, 이유 읽는 법 가이드: [docs/NEWS_WHY.md](docs/NEWS_WHY.md)
 - 아트 & 출시 계획: [docs/ART_AND_RELEASE.md](docs/ART_AND_RELEASE.md)
 - 프로토타입: `node scripts/serve.mjs` 후 http://localhost:5179 (VS Code에서는 F5 → "Prototype (Chrome)")
   - `index.html` — 투자 아카데미: 스토리 챕터 1~7장 + 증권앱(MTS) 화면, 실제 2020년 일별 가격
@@ -14,6 +15,7 @@
   - `stage.js` — 스테이지: ⏳ 타임머신 실제 14개(1987 블랙 먼데이 ~ 2023 AI 랠리, 한국 동학개미 포함) + 가상 7개(시나리오 엔진), 랜덤(실제 구간 무작위 + 연도 맞히기 / 가상 시나리오 무작위)
   - `shop.html` — 🏪 우리 집 가게 놀이: 폰 한 대를 가운데 두고 하는 가족 놀이(빵집 조각 팔기 → 사장의 결정 · 사건 · 배당 · 장터 · 이유 말하기, 4년). 규칙은 [docs/SHOP_GAME.md](docs/SHOP_GAME.md)
   - `brief.html` — 아침 10분 시황판: 지수·환율·금리·유가·공포지수의 마지막 값과 평소 대비 크기, 내 생각 기록. 값은 `api/brief.mjs`가 받아 옴
+  - `newsday.html` — 큰 움직임, 이유 읽는 법: 지난 사례 네 개와 이유 카드. AI 해설 없이 사람이 쓴 글, 카드는 이 기기에만 저장
   - `company.html` — 회사 뜯어보기: 10개 회사의 버는 법·매출·순이익·빚·값과 내 생각 기록. 재무 숫자는 `node scripts/fetch-companies.mjs`로 갱신, 주가는 `api/price.mjs`. 가이드: `docs/COMPANY.md`
   - `check.html` — 사기 전 5분 점검: 주문 전에 여덟 가지 질문에 답해 점검 카드로 남김(판정 없이 '더 알아볼 것'만). 가이드: `docs/PRE_BUY_CHECK.md`
   - `drop.html` — 얼마나 떨어져도 버틸까?: 진짜 가격을 한 구간씩 넘기며 내 흔들림 지점 알아보기(연도·이름은 끝에 공개). 결과는 `risk.js`로 저장되어 점검표가 읽음. 아이디어 목록: `docs/FEATURE_IDEAS.md`
